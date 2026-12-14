@@ -7,6 +7,8 @@ using Microsoft.OpenApi.Models;
 
 public static class ApiAndCorsExtensions
 {
+    private static readonly string[] DefaultDesktopOrigins = ["app://aumo-finance"];
+
     public static IServiceCollection AddApiAndCorsServices(
         this IServiceCollection services,
         IConfiguration configuration)
@@ -52,7 +54,13 @@ public static class ApiAndCorsExtensions
         services.AddProblemDetails();
         services.AddHealthChecks();
 
-        var allowedOrigins = configuration.GetSection("AllowedOrigins").Get<string[]>() ?? [];
+        var configuredOrigins = configuration.GetSection("AllowedOrigins").Get<string[]>() ?? [];
+        var allowedOrigins = configuredOrigins
+            .Concat(DefaultDesktopOrigins)
+            .Where(origin => !string.IsNullOrWhiteSpace(origin))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
         services.AddCors(options =>
         {
             options.AddPolicy("AllowFrontend", policy =>
