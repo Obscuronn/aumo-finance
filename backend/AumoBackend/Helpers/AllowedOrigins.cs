@@ -6,6 +6,7 @@ public static class AllowedOrigins
     {
         "http://localhost:3000",
         "http://localhost:5173",
+        "app://aumo-finance",
     };
 
     public static bool IsAllowed(Uri? uri)
