@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/**'
       - 'backend/AumoBackend/**'
       - 'backend/AumoBackend.Test/**'
   pull_request:
     branches: [main]
     paths:
+      - '.github/workflows/**'
       - 'backend/AumoBackend/**'
       - 'backend/AumoBackend.Test/**'
   workflow_dispatch: {}
@@ -39,6 +41,10 @@ jobs:
       - name: Build .NET
         working-directory: ${{ matrix.project_dir }}
         run: dotnet build --no-restore
+
+      - name: Pull PostgreSQL Test Image
+        if: matrix.project_dir == 'backend/AumoBackend.Test'
+        run: docker pull postgres:16-alpine
 
       - name: Run Tests
         if: matrix.project_dir == 'backend/AumoBackend.Test'
