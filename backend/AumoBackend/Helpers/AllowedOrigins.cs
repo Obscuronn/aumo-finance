@@ -2,12 +2,36 @@ namespace AumoBackend.Helpers;
 
 public static class AllowedOrigins
 {
-    public static readonly string[] All =
+    private static readonly string[] DefaultOrigins =
     {
         "http://localhost:3000",
         "http://localhost:5173",
         "app://aumo-finance",
     };
+
+    public static readonly string[] All = LoadOrigins();
+
+    private static string[] LoadOrigins()
+    {
+        var rawEnv =
+            Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS")
+            ?? Environment.GetEnvironmentVariable("ALLOWED_ORIGINS");
+
+        if (string.IsNullOrWhiteSpace(rawEnv))
+        {
+            return DefaultOrigins;
+        }
+
+        var fromEnv = rawEnv
+            .Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(o => o.Trim().TrimEnd('/'))
+            .Where(o => !string.IsNullOrWhiteSpace(o));
+
+        return DefaultOrigins
+            .Concat(fromEnv)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+    }
 
     public static bool IsAllowed(Uri? uri)
     {
@@ -22,7 +46,9 @@ public static class AllowedOrigins
             return true;
         }
 
-        var origin = $"{uri.Scheme}://{uri.Authority}";
+        var authorityPart = string.IsNullOrEmpty(uri.Authority) ? uri.Host : uri.Authority;
+        var origin = $"{uri.Scheme}://{authorityPart}".TrimEnd('/');
+
         return All.Contains(origin, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -40,7 +66,15 @@ public static class AllowedOrigins
             return true;
         }
 
-        if (Uri.TryCreate(origin, UriKind.Absolute, out var uri))
+        var normalized = origin.Trim().TrimEnd('/');
+
+        // Cek langsung dulu (membantu jika custom scheme seperti app://aumo-finance punya perilaku Uri unik)
+        if (All.Contains(normalized, StringComparer.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (Uri.TryCreate(normalized, UriKind.Absolute, out var uri))
         {
             return IsAllowed(uri);
         }
