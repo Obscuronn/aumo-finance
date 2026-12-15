@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 [Authorize]
 [ApiController]
 [Route("/notifications")]
+[Authorize(AuthenticationSchemes = "Identity.Application,Bearer")]
 
 public class NotificationsController : ControllerBase
 {
