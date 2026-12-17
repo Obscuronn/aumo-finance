@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Reports.Summary;
 
 using System.Security.Claims;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuApplication.ViewModels.Reports;
 
 public interface ISummaryService
 {

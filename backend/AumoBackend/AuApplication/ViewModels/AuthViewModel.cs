@@ -1,5 +1,5 @@
 
-namespace AumoBackend.ViewModels;
+namespace AumoBackend.AuApplication.ViewModels;
 
 public class LoginRequest
 {

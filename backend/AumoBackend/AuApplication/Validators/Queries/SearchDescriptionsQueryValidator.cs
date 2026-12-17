@@ -1,6 +1,6 @@
 namespace AumoBackend.Validators.Queries;
 
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using FluentValidation;
 
 public class SearchDescriptionsQueryValidator : AbstractValidator<SearchDescriptionsQuery>

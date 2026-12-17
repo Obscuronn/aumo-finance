@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using AumoBackend.AuApi.Extensions;
 using AumoBackend.AuApplication.Models;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using Microsoft.IdentityModel.Tokens;
 
 public partial class AuthService

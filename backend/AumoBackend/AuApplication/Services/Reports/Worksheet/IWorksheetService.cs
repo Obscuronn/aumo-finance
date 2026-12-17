@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Reports.Worksheet;
 
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuApplication.ViewModels.Reports;
 
 public interface IWorksheetService
 {

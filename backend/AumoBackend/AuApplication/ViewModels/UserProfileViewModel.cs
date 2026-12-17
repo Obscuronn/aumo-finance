@@ -1,4 +1,4 @@
-namespace AumoBackend.ViewModels;
+namespace AumoBackend.AuApplication.ViewModels;
 
 using System;
 using System.Collections.Generic;

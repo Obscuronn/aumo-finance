@@ -1,8 +1,8 @@
 namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApplication.Services.Settings;
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.Validators.Common;
-using AumoBackend.ViewModels;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

@@ -1,7 +1,7 @@
 namespace AumoBackend.Validators.JournalEntry;
 
 using System.Linq.Expressions;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using FluentValidation;
 
 public abstract class JournalEntryValidatorBase<T> : AbstractValidator<T>

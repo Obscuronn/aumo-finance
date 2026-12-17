@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Home;
 
-using AumoBackend.ViewModels.Home;
+using AumoBackend.AuApplication.ViewModels.Home;
 
 public interface IHomeService
 {

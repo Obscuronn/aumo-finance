@@ -1,4 +1,4 @@
-namespace AumoBackend.ViewModels.Reports;
+namespace AumoBackend.AuApplication.ViewModels.Reports;
 
 /// <summary>Hasil laporan jurnal (umum, penyesuaian, penutup) untuk periode terpilih.</summary>
 public class JournalReportResult

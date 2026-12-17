@@ -113,7 +113,7 @@ public class ClosePeriodTests(PostgresFixture fixture)
         await Service(db).ClosePeriodAsync(u.UserId, u.OpenPeriodId);
 
         var entryService = new JournalEntryService(db, new TransactionNumberService(db), TestPosting.For(db));
-        await Assert.ThrowsAsync<DomainRuleViolation>(() => entryService.CreateAsync(u.UserId, new AumoBackend.ViewModels.Reports.CreateGeneralJournalRequest
+        await Assert.ThrowsAsync<DomainRuleViolation>(() => entryService.CreateAsync(u.UserId, new AumoBackend.AuApplication.ViewModels.Reports.CreateGeneralJournalRequest
         {
             EntryDate = SeededUser.Utc(2026, 1, 10),
             Lines = new()

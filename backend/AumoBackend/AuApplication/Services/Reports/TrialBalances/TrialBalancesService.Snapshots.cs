@@ -1,8 +1,8 @@
 namespace AumoBackend.AuApplication.Services.Reports.TrialBalances;
 
 using System.Linq.Expressions;
+using AumoBackend.AuApplication.ViewModels.Reports;
 using AumoBackend.AuDomain.Models;
-using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 
 public partial class TrialBalancesService

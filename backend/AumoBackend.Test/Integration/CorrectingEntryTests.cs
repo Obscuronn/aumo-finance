@@ -1,10 +1,10 @@
 namespace AumoBackend.Test.Integration;
 
 using AumoBackend.AuApplication.Services.JournalEntry;
+using AumoBackend.AuApplication.ViewModels;
+using AumoBackend.AuApplication.ViewModels.Reports;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.ViewModels;
-using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]

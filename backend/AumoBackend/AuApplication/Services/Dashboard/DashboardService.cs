@@ -1,8 +1,8 @@
 namespace AumoBackend.AuApplication.Services.Dashboard;
 
 using AumoBackend.AuApplication.Interfaces;
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 public partial class DashboardService : IDashboardService
@@ -100,7 +100,7 @@ public partial class DashboardService : IDashboardService
 
             ExpenseAccountsList = pnlSummary.ExpenseBreakdown,
             ChartTrend = trendData,
-            RecentEntries = new List<AumoBackend.ViewModels.RecentActivityDto>(),
+            RecentEntries = new List<AumoBackend.AuApplication.ViewModels.RecentActivityDto>(),
         };
     }
 }

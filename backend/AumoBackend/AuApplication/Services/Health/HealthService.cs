@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Health;
 
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.ViewModels;
 
 public class HealthService : IHealthService
 {

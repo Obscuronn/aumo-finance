@@ -1,4 +1,4 @@
-namespace AumoBackend.ViewModels.Reports;
+namespace AumoBackend.AuApplication.ViewModels.Reports;
 
 using System.Text.Json.Serialization;
 

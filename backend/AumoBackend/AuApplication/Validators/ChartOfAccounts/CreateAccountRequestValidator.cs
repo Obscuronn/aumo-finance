@@ -1,7 +1,7 @@
 namespace AumoBackend.Validators.ChartOfAccounts;
 
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuDomain.Models;
-using AumoBackend.ViewModels;
 using FluentValidation;
 
 public class CreateAccountRequestValidator : AbstractValidator<CreateAccountRequestDto>

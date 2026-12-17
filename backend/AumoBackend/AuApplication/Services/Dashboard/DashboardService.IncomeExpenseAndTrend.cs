@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace AumoBackend.AuApplication.Services.Dashboard;
 
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 public partial class DashboardService

@@ -1,7 +1,7 @@
 using AumoBackend.AuApplication.Services.Home;
+using AumoBackend.AuApplication.ViewModels;
+using AumoBackend.AuApplication.ViewModels.Home;
 using AumoBackend.Validators.Common;
-using AumoBackend.ViewModels;
-using AumoBackend.ViewModels.Home;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,13 +15,13 @@ namespace AumoBackend.AuApi.Controllers.Api
         private readonly HttpClient httpClient;
         private readonly IConfiguration configuration;
         private readonly ILogger<MarketDataController> logger;
-        private readonly IValidator<AumoBackend.ViewModels.GetKursQuery> kursValidator;
+        private readonly IValidator<AumoBackend.AuApplication.ViewModels.GetKursQuery> kursValidator;
 
         public MarketDataController(
             IHttpClientFactory httpClientFactory,
             IConfiguration configuration,
             ILogger<MarketDataController> logger,
-            IValidator<AumoBackend.ViewModels.GetKursQuery> kursValidator)
+            IValidator<AumoBackend.AuApplication.ViewModels.GetKursQuery> kursValidator)
         {
             this.kursValidator = kursValidator;
             this.httpClient = httpClientFactory.CreateClient();
@@ -30,7 +30,7 @@ namespace AumoBackend.AuApi.Controllers.Api
         }
 
         [HttpGet("kurs")]
-        public async Task<IActionResult> GetKurs([FromQuery] AumoBackend.ViewModels.GetKursQuery query)
+        public async Task<IActionResult> GetKurs([FromQuery] AumoBackend.AuApplication.ViewModels.GetKursQuery query)
         {
             var validation = await this.kursValidator.ValidateAsync(query);
             if (!validation.IsValid)

@@ -4,7 +4,7 @@ using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using AumoBackend.AuApplication.Models;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using Google.Apis.Auth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;

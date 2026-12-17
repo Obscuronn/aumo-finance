@@ -1,24 +1,32 @@
 namespace AumoBackend.Test.Integration;
 
+using AumoBackend.AuApplication.Interfaces;
 using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
+using AumoBackend.AuApplication.ViewModels.Reports;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuInfrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]
 public class ReversingJournalsTests(PostgresFixture fixture)
 {
-    private static JournalsService CreateService(AppDbContext db) =>
-        new(
+    private static JournalsService CreateService(AppDbContext db)
+    {
+        var selectedPeriodService = new SelectedPeriodService(db);
+        var posting = TestPosting.For(db);
+        var trialBalances = new TrialBalancesService(db, selectedPeriodService);
+        return new(
             db,
-            new TrialBalancesService(db),
-            TestPosting.For(db),
+            selectedPeriodService,
+            trialBalances,
+            posting,
             new TransactionNumberService(db)
         );
+    }
 
     private static async Task<(int ExpenseId, int LiabilityId)> SeedAccrualAccountsAsync(AppDbContext db, Guid userId)
     {
@@ -264,7 +272,7 @@ public class ReversingJournalsTests(PostgresFixture fixture)
         });
 
         // 4. Hitung Unadjusted Trial Balance untuk periode baru
-        var trialBalanceService = new TrialBalancesService(db);
+        var trialBalanceService = new TrialBalancesService(db, new SelectedPeriodService(db));
         var rows = await trialBalanceService.BuildUnadjustedTrialBalanceAsync(u.UserId, newPeriod);
 
         // Utang Gaji di periode baru bersaldo Debit 1.500.000 dari jurnal pembalik

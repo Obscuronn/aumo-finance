@@ -1,6 +1,6 @@
 namespace AumoBackend.Validators.Auth;
 
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using FluentValidation;
 
 public class GoogleLoginRequestValidator : AbstractValidator<GoogleLoginRequest>

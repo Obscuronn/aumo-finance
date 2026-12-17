@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AumoBackend.AuApplication.Models;
 using AumoBackend.AuApplication.Services.Storage;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 

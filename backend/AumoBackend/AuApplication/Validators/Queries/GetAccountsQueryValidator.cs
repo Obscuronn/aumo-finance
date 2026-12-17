@@ -1,7 +1,7 @@
 namespace AumoBackend.Validators.Queries;
 
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuDomain.Models;
-using AumoBackend.ViewModels;
 using FluentValidation;
 
 public class GetAccountsQueryValidator : AbstractValidator<GetAccountsQuery>

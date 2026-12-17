@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.JournalEntry;
 
-using AumoBackend.ViewModels;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuApplication.ViewModels;
+using AumoBackend.AuApplication.ViewModels.Reports;
 
 public interface IJournalEntryService
 {

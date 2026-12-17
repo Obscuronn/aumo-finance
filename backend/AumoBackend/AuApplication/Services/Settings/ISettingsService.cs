@@ -5,7 +5,7 @@ using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoBackend.AuApplication.Services.Storage;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using Microsoft.AspNetCore.Http;
 
 public interface ISettingsService

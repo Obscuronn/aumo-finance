@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AumoBackend.ViewModels.Home
+namespace AumoBackend.AuApplication.ViewModels.Home
 {
     public class ApiIndonesiaKursResponse
     {

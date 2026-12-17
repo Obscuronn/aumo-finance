@@ -1,6 +1,6 @@
 namespace AumoBackend.Validators.JournalEntry;
 
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using FluentValidation;
 
 public class CreateCorrectingEntryRequestValidator : AbstractValidator<CreateCorrectingEntryRequest>

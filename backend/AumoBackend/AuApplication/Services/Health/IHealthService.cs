@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Health;
 
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 
 public interface IHealthService
 {

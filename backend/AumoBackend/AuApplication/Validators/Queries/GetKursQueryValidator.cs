@@ -1,7 +1,7 @@
 namespace AumoBackend.Validators.Queries;
 
 using System.Text.RegularExpressions;
-using AumoBackend.ViewModels;
+using AumoBackend.AuApplication.ViewModels;
 using FluentValidation;
 
 public partial class GetKursQueryValidator : AbstractValidator<GetKursQuery>

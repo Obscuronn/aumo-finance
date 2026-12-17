@@ -1,9 +1,9 @@
 namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApplication.Services.Auth;
+using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuDomain.Helpers;
 using AumoBackend.Validators.Common;
-using AumoBackend.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
