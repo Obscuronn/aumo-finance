@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 public sealed class ApiVersionPrefixConvention : IApplicationModelConvention
 {

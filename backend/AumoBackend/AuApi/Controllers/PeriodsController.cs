@@ -1,7 +1,7 @@
-namespace AumoBackend.Controllers;
+namespace AumoBackend.AuApi.Controllers;
 
+using AumoBackend.AuApi.Extensions;
 using AumoBackend.AuApplication.Services.Periods;
-using AumoBackend.Extensions;
 using AumoBackend.Models;
 using AumoBackend.Validators.Common;
 using FluentValidation;

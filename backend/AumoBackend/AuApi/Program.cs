@@ -1,7 +1,7 @@
-namespace AumoBackend;
+namespace AumoBackend.AuApi;
 
 using System.Globalization;
-using AumoBackend.Extensions;
+using AumoBackend.AuApi.Extensions;
 using Serilog;
 
 public partial class Program

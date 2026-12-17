@@ -1,4 +1,4 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 using System.Threading.RateLimiting;
 using AumoBackend.AuApplication.Services;

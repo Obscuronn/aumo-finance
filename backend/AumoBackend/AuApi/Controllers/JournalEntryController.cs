@@ -1,10 +1,10 @@
-namespace AumoBackend.Controllers;
+namespace AumoBackend.AuApi.Controllers;
 
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using AumoBackend.AuApi.Extensions;
 using AumoBackend.AuApplication.Services.JournalEntry;
-using AumoBackend.Extensions;
 using AumoBackend.Validators.Common;
 using AumoBackend.ViewModels;
 using FluentValidation;

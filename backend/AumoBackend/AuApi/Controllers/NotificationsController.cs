@@ -1,4 +1,4 @@
-namespace AumoBackend.Controllers;
+namespace AumoBackend.AuApi.Controllers;
 
 using System.Security.Claims;
 using AumoBackend.AuApplication.Services.Notifications;

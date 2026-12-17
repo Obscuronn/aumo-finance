@@ -3,7 +3,7 @@ using AumoBackend.Models;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 public static class DatabaseServiceExtensions
 {

@@ -1,4 +1,4 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 using System.Text;
 using AumoBackend.AuInfrastructure.Data;

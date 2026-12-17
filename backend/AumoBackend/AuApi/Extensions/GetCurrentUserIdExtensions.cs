@@ -1,4 +1,4 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 using System;
 using System.Security.Claims;

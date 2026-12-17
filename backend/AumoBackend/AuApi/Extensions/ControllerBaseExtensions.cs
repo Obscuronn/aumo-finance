@@ -1,7 +1,7 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 using System;
-using AumoBackend.Middlewares;
+using AumoBackend.AuApi.Middlewares;
 using Microsoft.AspNetCore.Mvc;
 
 public static class ControllerBaseExtensions

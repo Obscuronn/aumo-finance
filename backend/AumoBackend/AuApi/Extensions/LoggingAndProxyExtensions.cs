@@ -1,4 +1,4 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;

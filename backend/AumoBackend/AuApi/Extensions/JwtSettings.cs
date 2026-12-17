@@ -1,4 +1,4 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
 /// <summary>
 /// Satu-satunya sumber pengaturan JWT. Dipakai oleh pembuat token (AuthService) dan validator

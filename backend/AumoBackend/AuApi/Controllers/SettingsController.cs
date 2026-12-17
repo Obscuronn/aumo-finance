@@ -1,4 +1,4 @@
-namespace AumoBackend.Controllers;
+namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApplication.Services.Settings;
 using AumoBackend.Validators.Common;

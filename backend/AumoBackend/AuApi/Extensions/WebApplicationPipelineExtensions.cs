@@ -1,6 +1,6 @@
-namespace AumoBackend.Extensions;
+namespace AumoBackend.AuApi.Extensions;
 
-using AumoBackend.Middlewares;
+using AumoBackend.AuApi.Middlewares;
 using Scalar.AspNetCore;
 
 public static class WebApplicationPipelineExtensions

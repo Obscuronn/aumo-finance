@@ -1,4 +1,4 @@
-namespace AumoBackend.Controllers.Reports;
+namespace AumoBackend.AuApi.Controllers.Reports;
 
 using System.Security.Claims;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;

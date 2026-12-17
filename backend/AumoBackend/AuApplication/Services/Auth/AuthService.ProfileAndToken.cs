@@ -6,7 +6,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using AumoBackend.Extensions;
+using AumoBackend.AuApi.Extensions;
 using AumoBackend.Models;
 using AumoBackend.ViewModels;
 using Microsoft.IdentityModel.Tokens;

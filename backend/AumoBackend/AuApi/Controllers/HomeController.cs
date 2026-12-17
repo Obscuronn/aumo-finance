@@ -6,7 +6,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AumoBackend.Controllers.Api
+namespace AumoBackend.AuApi.Controllers.Api
 {
     [ApiController]
     [Route("")]

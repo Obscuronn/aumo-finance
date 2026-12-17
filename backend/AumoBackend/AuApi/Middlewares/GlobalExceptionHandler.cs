@@ -1,4 +1,4 @@
-namespace AumoBackend.Middlewares;
+namespace AumoBackend.AuApi.Middlewares;
 
 using Microsoft.AspNetCore.Diagnostics;
 
