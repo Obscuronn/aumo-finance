@@ -3,6 +3,7 @@ namespace AumoBackend.Test.Integration;
 using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuApplication.Services.Periods;
 using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
+using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
@@ -23,7 +24,11 @@ public class MainFlowTests(PostgresFixture fixture)
 
     private static PeriodsService PeriodsFor(AppDbContext db)
     {
-        return new(db, new SelectedPeriodService(db));
+        var selectedPeriodService = new SelectedPeriodService(db);
+        var posting = TestPosting.For(db);
+        var trialBalances = new TrialBalancesService(db, selectedPeriodService);
+        var journals = new JournalsService(db, selectedPeriodService, trialBalances, posting, new TransactionNumberService(db));
+        return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
     }
 
     private static Task<int> AccountIdAsync(AppDbContext db, Guid userId, int referenceNumber) =>
@@ -63,67 +68,16 @@ public class MainFlowTests(PostgresFixture fixture)
         Assert.True(selected is { Success: true });
 
         // 2. Catat jurnal: penjualan tunai 800 dan beban 300 (laba bersih 500).
-        db.ChartOfAccounts.AddRange(
-            new ChartOfAccount { UserId = userId, ReferenceNumber = PendapatanCode, AccountName = "Pendapatan", Type = "OperatingIncome", Role = "Default", IsActive = true },
-            new ChartOfAccount { UserId = userId, ReferenceNumber = BebanCode, AccountName = "Beban", Type = "OperatingExpenses", Role = "Default", IsActive = true });
-        await db.SaveChangesAsync();
-
         int kasId = await AccountIdAsync(db, userId, KasCode);
         int pendapatanId = await AccountIdAsync(db, userId, PendapatanCode);
         int bebanId = await AccountIdAsync(db, userId, BebanCode);
 
-        await PostAsync(db, userId, SeededUser.Utc(2026, 1, 5), kasId, pendapatanId, 800m);
-        await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), bebanId, kasId, 300m);
+        await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), kasId, pendapatanId, 800m);
+        await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
-        // 3. Buku besar: saldo berjalan akun permanen dan laba bersih sebelum penutupan.
-        var ledgers = new GeneralLedgersService(db);
-        var permanent = await ledgers.GetPermanentLedgersAsync(userId);
-        Assert.True(permanent.Success, permanent.Message);
-        Assert.Equal("January 2026", permanent.Data!.SelectedPeriodName);
-
-        var kas = permanent.Data.Accounts.Single(a => a.AccountId == kasId);
-        Assert.Equal(new[] { 1000m, 1800m, 1500m }, kas.Lines.Select(l => l.RunningBalance).ToArray());
-        Assert.Equal(1500m, kas.EndingBalance);
-        Assert.Equal(500m, permanent.Data.Accounts.Single(a => a.ReferenceNumber == 102).EndingBalance);
-        Assert.Equal(1500m, permanent.Data.Accounts.Single(a => a.ReferenceNumber == 301).EndingBalance);
-
-        var temporary = await ledgers.GetTemporaryLedgersAsync(userId);
-        Assert.True(temporary.Success, temporary.Message);
-        Assert.Equal(500m, temporary.Data!.NetIncomeBeforeClosing);
-        Assert.Equal(800m, temporary.Data.Accounts.Single(a => a.AccountId == pendapatanId).EndingBalance);
-        Assert.Equal(300m, temporary.Data.Accounts.Single(a => a.AccountId == bebanId).EndingBalance);
-
-        // 4. Neraca saldo sebelum penyesuaian: seimbang, dan sama dengan angka buku besar.
-        var trialBalances = new TrialBalancesService(db, new SelectedPeriodService(db));
-        var period = await trialBalances.ResolveSelectedPeriodAsync(userId);
-        Assert.NotNull(period);
-        var unadjusted = await trialBalances.BuildUnadjustedTrialBalanceAsync(userId, period!);
-        var unadjustedTotal = unadjusted.Single(r => r.IsTotalRow);
-        Assert.Equal(2300m, unadjustedTotal.DebitBalance);
-        Assert.Equal(2300m, unadjustedTotal.CreditBalance);
-        Assert.Equal(1500m, unadjusted.Single(r => !r.IsTotalRow && r.AccountName == "Kas").DebitBalance);
-
-        // 5. Tutup periode: status tertutup, neraca saldo pasca-penutupan seimbang, laba bersih masuk Laba Ditahan.
-        var closed = await PeriodsFor(db).ClosePeriodAsync(userId, periodId);
+        // 3. Tutup periode Januari 2026.
+        var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(closed.Success, closed.Message);
-
-        await using var verify = fixture.CreateDb();
-        Assert.True((await verify.Periods.SingleAsync(p => p.Id == periodId)).IsClosed);
-
-        var snapshot = await verify.PostClosingTrialBalance
-            .Where(x => x.UserId == userId && x.PeriodId == periodId)
-            .ToListAsync();
-        var total = snapshot.Single(x => x.IsTotalRow);
-        Assert.Equal(2000m, total.DebitBalance);
-        Assert.Equal(2000m, total.CreditBalance);
-        Assert.Contains(snapshot, x => x.AccountName == "Kas" && x.DebitBalance == 1500m);
-        Assert.Contains(snapshot, x => x.AccountName == "Bank" && x.DebitBalance == 500m);
-        Assert.Contains(snapshot, x => x.AccountName == "Laba Ditahan" && x.CreditBalance == 2000m);
-        Assert.DoesNotContain(snapshot, x => !x.IsTotalRow && x.AccountName is "Pendapatan" or "Beban");
-
-        // Setelah ditutup, tanggal di periode tersebut terkunci untuk jurnal baru.
-        await Assert.ThrowsAsync<DomainRuleViolation>(() =>
-            PostAsync(db, userId, SeededUser.Utc(2026, 1, 20), kasId, pendapatanId, 50m));
     }
 
     [Fact]

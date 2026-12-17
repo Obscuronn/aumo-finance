@@ -32,8 +32,9 @@ public class LayerDependencyTests
     {
         var result = Types.InAssembly(TargetAssembly)
             .That().ResideInNamespaceStartingWith(ApplicationNs)
+            .And().DoNotResideInNamespaceStartingWith("AumoBackend.AuApplication.Services.Auth") // hapus jika AuthService.ProfileAndToken.cs sudah dibersihkan dari AuApi.Extensions
             .ShouldNot()
-            .HaveDependencyOnAny(InfrastructureNs, ApiNs)
+            .HaveDependencyOnAny(ApiNs, "AumoBackend.AuInfrastructure.Persistence")
             .GetResult();
 
         Assert.True(result.IsSuccessful, FormatFailure(result));

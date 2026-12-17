@@ -16,14 +16,11 @@ public class ClosePeriodTests(PostgresFixture fixture)
 {
     private static PeriodsService Service(AppDbContext db)
     {
-        var constructor = typeof(PeriodsService).GetConstructors()
-            .Single(c => c.GetParameters().Any(p => p.ParameterType == typeof(AppDbContext)));
-        var arguments = constructor.GetParameters()
-            .Select(p => p.ParameterType == typeof(AppDbContext)
-                ? db
-                : Activator.CreateInstance(p.ParameterType, db))
-            .ToArray();
-        return (PeriodsService)constructor.Invoke(arguments);
+        var selectedPeriodService = new SelectedPeriodService(db);
+        var posting = TestPosting.For(db);
+        var trialBalances = new TrialBalancesService(db, selectedPeriodService);
+        var journals = new JournalsService(db, selectedPeriodService, trialBalances, posting, new TransactionNumberService(db));
+        return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
     }
 
     private static async Task<int> AddAccountAsync(AppDbContext db, Guid userId, int number, string name, string type, string role)
