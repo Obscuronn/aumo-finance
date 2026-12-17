@@ -1,4 +1,3 @@
-using AumoBackend.AuDomain.Helpers;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -38,5 +37,24 @@ public static class SelectedPeriodStore
         await db.Periods
             .Where(p => p.UserId == userId && p.IsSelected)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.IsSelected, false));
+    }
+}
+
+public static class PeriodSelectionRules
+{
+    public static void ApplySelection(IEnumerable<Period> userPeriods, int selectedPeriodId)
+    {
+        foreach (var period in userPeriods)
+        {
+            period.IsSelected = period.Id == selectedPeriodId;
+        }
+    }
+
+    public static void ClearSelection(IEnumerable<Period> userPeriods)
+    {
+        foreach (var period in userPeriods)
+        {
+            period.IsSelected = false;
+        }
     }
 }
