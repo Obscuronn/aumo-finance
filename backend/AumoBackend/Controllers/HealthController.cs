@@ -2,7 +2,7 @@ namespace AumoBackend.Controllers;
 
 using System;
 using System.Threading.Tasks;
-using AumoBackend.Services.Health;
+using AumoBackend.AuApplication.Services.Health;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,8 +1,8 @@
 namespace AumoBackend.Test.Integration;
 
+using AumoBackend.AuApplication.Services;
+using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuDomain.Domain;
-using AumoBackend.Services;
-using AumoBackend.Services.JournalEntry;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>Kontrol konkurensi (Fase 2.8 butir 3): kunci per pengguna dan nomor transaksi yang ikut transaksi.</summary>

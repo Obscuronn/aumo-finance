@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Unit;
 
-using AumoBackend.Services.JournalEntry;
+using AumoBackend.AuApplication.Services.JournalEntry;
 
 public class GeneralJournalWriterTests
 {

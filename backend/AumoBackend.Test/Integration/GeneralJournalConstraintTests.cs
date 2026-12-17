@@ -1,7 +1,7 @@
 namespace AumoBackend.Test.Integration;
 
+using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.Models;
-using AumoBackend.Services.JournalEntry;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>Lapis kedua di database (Fase 2.8 butir 2): CHECK nominal tidak negatif dan indeks unik nomor transaksi.</summary>

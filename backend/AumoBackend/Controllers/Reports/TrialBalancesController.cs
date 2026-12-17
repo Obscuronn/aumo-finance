@@ -1,7 +1,7 @@
 namespace AumoBackend.Controllers.Reports;
 
 using System.Security.Claims;
-using AumoBackend.Services.Reports.TrialBalances;
+using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

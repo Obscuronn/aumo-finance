@@ -1,7 +1,7 @@
 namespace AumoBackend.Controllers.Reports;
 
+using AumoBackend.AuApplication.Services.Reports.FinancialStatements;
 using AumoBackend.Extensions;
-using AumoBackend.Services.Reports.FinancialStatements;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

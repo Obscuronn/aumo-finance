@@ -1,12 +1,12 @@
 namespace AumoBackend.Test.Integration;
 
+using AumoBackend.AuApplication.Services.JournalEntry;
+using AumoBackend.AuApplication.Services.Periods;
+using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
+using AumoBackend.AuApplication.Services.Reports.Journals;
+using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.Models;
-using AumoBackend.Services.JournalEntry;
-using AumoBackend.Services.Periods;
-using AumoBackend.Services.Reports.GeneralLedgers;
-using AumoBackend.Services.Reports.Journals;
-using AumoBackend.Services.Reports.TrialBalances;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]

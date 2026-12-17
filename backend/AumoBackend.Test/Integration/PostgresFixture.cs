@@ -76,6 +76,6 @@ public sealed class SeededUser
 /// <summary>Merakit pintu posting jurnal di atas DbContext tes, sama seperti pendaftaran DI di aplikasi.</summary>
 public static class TestPosting
 {
-    public static AumoBackend.Services.JournalEntry.JournalPostingService For(AppDbContext db) =>
-        new(db, new AumoBackend.Services.JournalEntry.TransactionNumberService(db));
+    public static AumoBackend.AuApplication.Services.JournalEntry.JournalPostingService For(AppDbContext db) =>
+        new(db, new AumoBackend.AuApplication.Services.JournalEntry.TransactionNumberService(db));
 }

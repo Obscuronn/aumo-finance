@@ -3,7 +3,7 @@ namespace AumoBackend.Controllers.Reports;
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AumoBackend.Services.Reports.GeneralLedgers;
+using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

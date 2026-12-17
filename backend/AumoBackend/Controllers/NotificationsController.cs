@@ -1,9 +1,9 @@
 namespace AumoBackend.Controllers;
 
 using System.Security.Claims;
-using AumoBackend.ViewModels;
-using AumoBackend.Services.Notifications;
+using AumoBackend.AuApplication.Services.Notifications;
 using AumoBackend.Validators.Common;
+using AumoBackend.ViewModels;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

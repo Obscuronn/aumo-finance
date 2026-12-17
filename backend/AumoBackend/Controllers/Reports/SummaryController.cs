@@ -1,6 +1,6 @@
 namespace AumoBackend.Controllers.Reports;
 
-using AumoBackend.Services.Reports.Summary;
+using AumoBackend.AuApplication.Services.Reports.Summary;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,8 +1,8 @@
 namespace AumoBackend.Controllers.Reports;
 
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.Extensions;
-using AumoBackend.Services.Reports.Journals;
+using AumoBackend.ViewModels.Reports;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,7 +1,7 @@
+using AumoBackend.AuApplication.Services.Home;
+using AumoBackend.Validators.Common;
 using AumoBackend.ViewModels;
 using AumoBackend.ViewModels.Home;
-using AumoBackend.Services.Home;
-using AumoBackend.Validators.Common;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

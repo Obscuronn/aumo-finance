@@ -1,7 +1,7 @@
 namespace AumoBackend.Test.Unit;
 
+using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuDomain.Domain;
-using AumoBackend.Services.JournalEntry;
 using AumoBackend.ViewModels.Reports;
 
 public class JournalLineValidationTests
