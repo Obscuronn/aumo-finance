@@ -6,7 +6,7 @@ using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
-using WorksheetEntity = AumoBackend.Models.Worksheet; // alias: "Worksheet" juga nama namespace service ini
+using WorksheetEntity = AumoBackend.AuDomain.Models.Worksheet;
 
 public class WorksheetService : IWorksheetService
 {

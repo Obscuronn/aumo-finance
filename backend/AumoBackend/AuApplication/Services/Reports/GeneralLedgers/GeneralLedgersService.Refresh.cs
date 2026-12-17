@@ -9,7 +9,7 @@ public partial class GeneralLedgersService
     public async Task<BaseServiceResult> RefreshGeneralLedgersAsync(Guid userId)
     {
         var selectedPeriod = await this.ResolveSelectedPeriodAsync(userId);
-        if (selectedPeriod == null)
+        if (selectedPeriod is null)
         {
             return new BaseServiceResult { Success = false, Message = "No period is currently selected." };
         }
@@ -18,7 +18,7 @@ public partial class GeneralLedgersService
     }
 
     // Hapus staging periode, hitung ulang lewat fungsi murni, lalu simpan. Satu transaksi.
-    private async Task<BaseServiceResult> RebuildAsync(Guid userId, Models.Period selectedPeriod)
+    private async Task<BaseServiceResult> RebuildAsync(Guid userId, AuDomain.Models.Period selectedPeriod)
     {
         var strategy = this.db.Database.CreateExecutionStrategy();
         return await strategy.ExecuteAsync(async () =>
@@ -30,7 +30,9 @@ public partial class GeneralLedgersService
             {
                 await this.ClearLedgerDataForPeriodAsync(userId, selectedPeriod.Id);
 
-                var (lines, accountTypes) = await this.LoadLedgerSourceAsync(userId, selectedPeriod);
+                var ledgerSource = await LoadLedgerSourceAsync(userId, selectedPeriod);
+                var lines = ledgerSource.Item1;
+                var accountTypes = ledgerSource.Item2;
 
                 if (lines.Count == 0)
                 {
@@ -65,7 +67,7 @@ public partial class GeneralLedgersService
     public async Task<BaseServiceResult> ClearSelectedPeriodLedgersAsync(Guid userId)
     {
         var period = await this.ResolveSelectedPeriodAsync(userId);
-        if (period == null)
+        if (period is null)
         {
             return new BaseServiceResult { Success = true, Message = "No period selected. Clear skipped." };
         }

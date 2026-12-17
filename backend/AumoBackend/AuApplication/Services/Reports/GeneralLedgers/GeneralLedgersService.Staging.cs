@@ -16,7 +16,7 @@ public partial class GeneralLedgersService
     /// Satu-satunya pemicu pembangunan ulang saat laporan dibaca: staging dibangun ulang hanya bila
     /// isinya berbeda dari hasil <see cref="GeneralLedgerBuilder.BuildLedger"/> atas jurnal periode.
     /// </summary>
-    private async Task<BaseServiceResult> EnsureFreshAsync(Guid userId, Models.Period period)
+    private async Task<BaseServiceResult> EnsureFreshAsync(Guid userId, AuDomain.Models.Period period)
     {
         if (!await this.IsLedgerStaleAsync(userId, period))
         {
@@ -28,7 +28,7 @@ public partial class GeneralLedgersService
 
     // Penanda kedaluwarsa: hasil perhitungan murni dibandingkan dengan isi staging.
     // Perubahan nominal, akun, tanggal, atau keterangan terdeteksi walau jumlah baris tetap sama.
-    private async Task<bool> IsLedgerStaleAsync(Guid userId, Models.Period period)
+    private async Task<bool> IsLedgerStaleAsync(Guid userId, AuDomain.Models.Period period)
     {
         var (lines, accountTypes) = await this.LoadLedgerSourceAsync(userId, period);
         var expected = GeneralLedgerBuilder.BuildLedger(lines, accountTypes);
@@ -37,13 +37,13 @@ public partial class GeneralLedgersService
         return GeneralLedgerBuilder.IsStale(expected, stored);
     }
 
-    private static (DateTime Start, DateTime End) PeriodBounds(Models.Period period) => (
+    private static (DateTime Start, DateTime End) PeriodBounds(AuDomain.Models.Period period) => (
         DateTime.SpecifyKind(period.StartDate.Date, DateTimeKind.Utc),
         DateTime.SpecifyKind(period.EndDate.Date.AddDays(1).AddTicks(-1), DateTimeKind.Utc));
 
     private async Task<(List<LedgerSourceLine> Lines, Dictionary<int, string?> AccountTypes)> LoadLedgerSourceAsync(
         Guid userId,
-        Models.Period period)
+        AuDomain.Models.Period period)
     {
         var (start, end) = PeriodBounds(period);
 
@@ -97,7 +97,7 @@ public partial class GeneralLedgersService
             .ToList();
     }
 
-    private async Task<Models.Period?> ResolveSelectedPeriodAsync(Guid userId)
+    private async Task<AuDomain.Models.Period?> ResolveSelectedPeriodAsync(Guid userId)
     {
         var p = await this.db.Periods.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId && x.IsSelected);
         if (p != null)
