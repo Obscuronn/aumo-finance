@@ -1,10 +1,10 @@
 namespace AumoBackend.Services.JournalEntry;
 
-using AumoBackend.Data;
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.Models;
 using AumoBackend.ViewModels;
 using AumoBackend.ViewModels.Reports;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 public class JournalEntryService : IJournalEntryService
@@ -250,7 +250,7 @@ public class JournalEntryService : IJournalEntryService
 
     internal static List<CreateGeneralJournalLineRequest> ValidateAndExtractLines(List<CreateGeneralJournalLineRequest> lines)
     {
-        // Seluruh aturan jurnal berada di AumoBackend.Domain.JournalEntry; di sini hanya dipanggil.
+        // Seluruh aturan jurnal berada di AumoBackend.AuDomain.Domain.JournalEntry; di sini hanya dipanggil.
         var entry = JournalEntry.Create(
             lines.Select(l => new JournalLine(l.AccountId, l.LineDescription, l.Debit, l.Credit)));
 

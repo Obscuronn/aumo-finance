@@ -2,9 +2,9 @@ namespace AumoBackend.Services.Reports.Summary;
 
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using AumoBackend.Data;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Models;
+using AumoBackend.ViewModels.Reports;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

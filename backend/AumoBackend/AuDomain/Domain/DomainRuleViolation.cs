@@ -1,4 +1,4 @@
-namespace AumoBackend.Domain;
+namespace AumoBackend.AuDomain.Domain;
 
 /// <summary>
 /// Dilempar ketika sebuah aturan domain akuntansi dilanggar (jurnal tidak seimbang, periode sudah ditutup,

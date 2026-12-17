@@ -1,6 +1,6 @@
 namespace AumoBackend.Services.JournalEntry;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Models;
 
 /// <summary>Perintah menulis jurnal baru. Nomor transaksi dan <c>JournalEntryId</c> diberikan oleh pintu posting.</summary>

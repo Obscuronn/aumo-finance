@@ -1,7 +1,7 @@
 namespace AumoBackend.Services.JournalEntry;
 
 using System.Data;
-using AumoBackend.Data;
+using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 

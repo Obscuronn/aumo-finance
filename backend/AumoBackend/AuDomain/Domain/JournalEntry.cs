@@ -1,4 +1,4 @@
-namespace AumoBackend.Domain;
+namespace AumoBackend.AuDomain.Domain;
 
 /// <summary>
 /// Objek domain jurnal. Satu-satunya cara membuatnya adalah <see cref="Create"/>,

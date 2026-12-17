@@ -1,6 +1,6 @@
 namespace AumoBackend.Middlewares;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>

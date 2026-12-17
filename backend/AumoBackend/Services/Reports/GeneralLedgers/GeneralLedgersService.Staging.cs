@@ -1,7 +1,7 @@
 namespace AumoBackend.Services.Reports.GeneralLedgers;
 
-using AumoBackend.Data;
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Helpers;
 using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;

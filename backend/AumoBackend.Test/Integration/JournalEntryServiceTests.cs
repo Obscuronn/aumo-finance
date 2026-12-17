@@ -1,8 +1,8 @@
 namespace AumoBackend.Test.Integration;
 
-using AumoBackend.Domain;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Services.JournalEntry;
+using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]
@@ -19,7 +19,7 @@ public class JournalEntryServiceTests(PostgresFixture fixture)
         },
     };
 
-    private static JournalEntryService Service(AumoBackend.Data.AppDbContext db) =>
+    private static JournalEntryService Service(AumoBackend.AuInfrastructure.Data.AppDbContext db) =>
         new(db, new TransactionNumberService(db), TestPosting.For(db));
 
     [Fact]

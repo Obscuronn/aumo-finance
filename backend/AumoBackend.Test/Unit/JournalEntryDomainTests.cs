@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Unit;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 
 public class JournalEntryDomainTests
 {

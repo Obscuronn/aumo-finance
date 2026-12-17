@@ -1,6 +1,6 @@
 namespace AumoBackend.Services;
 
-using AumoBackend.Data;
+using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>

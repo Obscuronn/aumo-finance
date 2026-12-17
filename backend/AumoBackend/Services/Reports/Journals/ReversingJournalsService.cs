@@ -1,9 +1,9 @@
 namespace AumoBackend.Services.Reports.Journals;
 
-using AumoBackend.Domain;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Helpers;
 using AumoBackend.Services.JournalEntry;
+using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 
 public partial class JournalsService

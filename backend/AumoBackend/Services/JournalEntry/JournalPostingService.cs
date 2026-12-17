@@ -1,7 +1,7 @@
 namespace AumoBackend.Services.JournalEntry;
 
-using AumoBackend.Data;
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,7 +36,7 @@ public sealed class JournalPostingService(AppDbContext db, ITransactionNumberSer
     {
         // Seluruh pemeriksaan dilakukan lebih dulu, sebelum nomor transaksi terpakai:
         // 1. aturan domain (baris, saldo seimbang), 2. akun aktif milik pengguna, 3. kunci periode menurut tanggal.
-        var entry = AumoBackend.Domain.JournalEntry.Create(command.Lines);
+        var entry = AumoBackend.AuDomain.Domain.JournalEntry.Create(command.Lines);
         await this.EnsureAccountsUsableAsync(command.UserId, entry, ct);
         await this.EnsureDateOpenAsync(command.UserId, command.EntryDate, ClosedDateMessage, ct);
 
@@ -75,7 +75,7 @@ public sealed class JournalPostingService(AppDbContext db, ITransactionNumberSer
         var closedPeriods = await this.LoadClosedPeriodsAsync(command.UserId, ct);
         EnsureDateOpen(closedPeriods, header.EntryDate, LockedEntryMessage);
 
-        var entry = AumoBackend.Domain.JournalEntry.Create(command.Lines);
+        var entry = AumoBackend.AuDomain.Domain.JournalEntry.Create(command.Lines);
         await this.EnsureAccountsUsableAsync(command.UserId, entry, ct);
         EnsureDateOpen(closedPeriods, command.EntryDate, ClosedDateMessage);
 
@@ -115,7 +115,7 @@ public sealed class JournalPostingService(AppDbContext db, ITransactionNumberSer
     }
 
     /// <summary>Setiap akun pada baris harus aktif dan milik pengguna yang sama.</summary>
-    private async Task EnsureAccountsUsableAsync(Guid userId, AumoBackend.Domain.JournalEntry entry, CancellationToken ct)
+    private async Task EnsureAccountsUsableAsync(Guid userId, AumoBackend.AuDomain.Domain.JournalEntry entry, CancellationToken ct)
     {
         var accountIds = entry.Lines.Select(l => l.AccountId).Distinct().ToList();
 
@@ -147,7 +147,7 @@ public sealed class JournalPostingService(AppDbContext db, ITransactionNumberSer
             .Where(p => p.UserId == userId && p.IsClosed)
             .ToListAsync(ct);
 
-    private static IEnumerable<GeneralJournalWriter.Line> ToWriterLines(AumoBackend.Domain.JournalEntry entry)
+    private static IEnumerable<GeneralJournalWriter.Line> ToWriterLines(AumoBackend.AuDomain.Domain.JournalEntry entry)
         => entry.Lines.Select(l => new GeneralJournalWriter.Line(l.AccountId, l.Description, l.Debit, l.Credit));
 
     private async Task<List<GeneralJournal>> LoadEntryAsync(Guid userId, int journalEntryId, CancellationToken ct)

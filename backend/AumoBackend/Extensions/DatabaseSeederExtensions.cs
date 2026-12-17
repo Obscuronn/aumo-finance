@@ -1,7 +1,7 @@
 namespace AumoBackend.Extensions;
 
 using System.Security.Claims;
-using AumoBackend.Data;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

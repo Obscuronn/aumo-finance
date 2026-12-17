@@ -1,7 +1,7 @@
 namespace AumoBackend.Services.Periods;
 
 using System.Globalization;
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 

@@ -1,4 +1,4 @@
-namespace AumoBackend.Data;
+namespace AumoBackend.AuInfrastructure.Data;
 
 using AumoBackend.Models;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;

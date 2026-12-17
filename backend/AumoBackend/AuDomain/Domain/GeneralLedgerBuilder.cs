@@ -1,4 +1,4 @@
-namespace AumoBackend.Domain;
+namespace AumoBackend.AuDomain.Domain;
 
 /// <summary>Kelompok buku besar: akun permanen (posisi keuangan) atau akun sementara (laba rugi).</summary>
 public enum LedgerBucket

@@ -1,4 +1,4 @@
-namespace AumoBackend.Domain;
+namespace AumoBackend.AuDomain.Domain;
 
 /// <summary>
 /// Satu baris jurnal pada objek domain. Tidak mengenal EF Core, ASP.NET, maupun DTO.

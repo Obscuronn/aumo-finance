@@ -1,4 +1,4 @@
-namespace AumoBackend.Domain;
+namespace AumoBackend.AuDomain.Domain;
 
 using System.Globalization;
 

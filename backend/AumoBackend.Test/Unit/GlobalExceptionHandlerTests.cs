@@ -1,7 +1,7 @@
 namespace AumoBackend.Test.Unit;
 
 using System.Text.Json;
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Middlewares;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;

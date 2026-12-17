@@ -1,11 +1,11 @@
 namespace AumoBackend.Services.Reports.Journals;
 
 using System.Globalization;
-using AumoBackend.Data;
-using AumoBackend.ViewModels.Reports;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Helpers;
 using AumoBackend.Services.JournalEntry;
 using AumoBackend.Services.Reports.TrialBalances;
+using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 
 public partial class JournalsService : IJournalsService

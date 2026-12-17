@@ -1,4 +1,4 @@
-namespace AumoBackend.Data;
+namespace AumoBackend.AuInfrastructure.Data;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;

@@ -1,6 +1,6 @@
 namespace AumoBackend.Services.Reports.TrialBalances;
 
-using AumoBackend.Data;
+using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.Helpers;
 using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;

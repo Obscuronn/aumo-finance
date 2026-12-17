@@ -1,6 +1,6 @@
 namespace AumoBackend.Models;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 
 public partial class ChartOfAccount
 {
@@ -65,7 +65,7 @@ public static class AccountClassificationHelper
     public static bool NormalBalanceIsDebit(AccountClassification classification)
         => classification.NormalBalanceIsDebit();
 
-    // Saldo normal: aturan ada di AumoBackend.Domain.AccountType.
+    // Saldo normal: aturan ada di AumoBackend.AuDomain.Domain.AccountType.
     public static bool NormalBalanceIsDebit(string? accountType)
         => AccountType.IsDebitNormal(accountType);
 

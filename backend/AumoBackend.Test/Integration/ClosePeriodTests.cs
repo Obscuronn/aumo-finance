@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Integration;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Models;
 using AumoBackend.Services.JournalEntry;
 using AumoBackend.Services.Periods;
@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 [Collection(PostgresCollection.Name)]
 public class ClosePeriodTests(PostgresFixture fixture)
 {
-    private static PeriodsService Service(AumoBackend.Data.AppDbContext db)
+    private static PeriodsService Service(AumoBackend.AuInfrastructure.Data.AppDbContext db)
     {
         var posting = TestPosting.For(db);
         var trialBalances = new TrialBalancesService(db);
@@ -20,7 +20,7 @@ public class ClosePeriodTests(PostgresFixture fixture)
         return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
     }
 
-    private static async Task<int> AddAccountAsync(AumoBackend.Data.AppDbContext db, Guid userId, int number, string name, string type, string role)
+    private static async Task<int> AddAccountAsync(AumoBackend.AuInfrastructure.Data.AppDbContext db, Guid userId, int number, string name, string type, string role)
     {
         var account = new ChartOfAccount { UserId = userId, ReferenceNumber = number, AccountName = name, Type = type, Role = role, IsActive = true };
         db.ChartOfAccounts.Add(account);
@@ -28,7 +28,7 @@ public class ClosePeriodTests(PostgresFixture fixture)
         return account.Id;
     }
 
-    private static Task PostAsync(AumoBackend.Data.AppDbContext db, SeededUser u, int debitId, int creditId, decimal amount) =>
+    private static Task PostAsync(AumoBackend.AuInfrastructure.Data.AppDbContext db, SeededUser u, int debitId, int creditId, decimal amount) =>
         TestPosting.For(db).PostAsync(new PostJournalCommand(
             u.UserId, "General", SeededUser.Utc(2026, 1, 5),
             new[] { new JournalLine(debitId, null, amount, 0m), new JournalLine(creditId, null, 0m, amount) }));

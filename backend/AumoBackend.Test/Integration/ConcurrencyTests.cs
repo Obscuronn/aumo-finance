@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Integration;
 
-using AumoBackend.Domain;
+using AumoBackend.AuDomain.Domain;
 using AumoBackend.Services;
 using AumoBackend.Services.JournalEntry;
 using Microsoft.EntityFrameworkCore;
