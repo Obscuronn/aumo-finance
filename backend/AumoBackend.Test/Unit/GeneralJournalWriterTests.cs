@@ -1,6 +1,7 @@
 namespace AumoBackend.Test.Unit;
 
 using AumoBackend.AuApplication.Services.JournalEntry;
+using AumoBackend.AuDomain.Models;
 
 public class GeneralJournalWriterTests
 {
@@ -8,7 +9,7 @@ public class GeneralJournalWriterTests
     private static readonly DateTime Entry = new(2026, 1, 5, 0, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Created = new(2026, 1, 5, 8, 0, 0, DateTimeKind.Utc);
 
-    private static List<AumoBackend.Models.GeneralJournal> Build(string status = GeneralJournalWriter.PostedStatus, DateTime? updated = null) =>
+    private static List<GeneralJournal> Build(string status = GeneralJournalWriter.PostedStatus, DateTime? updated = null) =>
         GeneralJournalWriter.BuildRows(
             42, User, "GJ26010001", "General", Entry, Created, updated,
             new[]
