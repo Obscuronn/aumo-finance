@@ -3,7 +3,6 @@ namespace AumoBackend.AuApplication.Services.Periods;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.AuInfrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 public partial class PeriodsService
@@ -11,14 +10,6 @@ public partial class PeriodsService
     private const string AdjustedReport = "adjusted";
     private const string PostClosingReport = "post-closing";
     private const string RetainedEarningsRole = "RetainedEarnings";
-
-    public PeriodsService(AppDbContext db1, SelectedPeriodService selectedPeriodService1)
-    {
-    }
-
-    public PeriodsService(AppDbContext db1)
-    {
-    }
 
     /// <summary>
     /// Menutup periode. Syarat (lihat <see cref="PeriodRules"/>): tidak ada periode lebih awal yang terbuka,
