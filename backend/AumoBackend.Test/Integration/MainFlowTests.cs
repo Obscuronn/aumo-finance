@@ -26,9 +26,10 @@ public class MainFlowTests(PostgresFixture fixture)
     {
         var selectedPeriodService = new SelectedPeriodService(db);
         var posting = TestPosting.For(db);
+        var glService = new GeneralLedgersService(db);
         var trialBalances = new TrialBalancesService(db, selectedPeriodService);
         var journals = new JournalsService(db, selectedPeriodService, trialBalances, posting, new TransactionNumberService(db));
-        return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
+        return new(db, posting, glService, trialBalances, journals, selectedPeriodService);
     }
 
     private static Task<int> AccountIdAsync(AppDbContext db, Guid userId, int referenceNumber) =>
