@@ -35,7 +35,6 @@ Tujuan: dua modul dengan batas jelas dalam satu solution.
 - [ ] Susun folder per modul di setiap lapisan (mis. `Application/Administrator/`, `Application/Accounting/`).
 - [ ] Core Akuntansi hanya mengenal pengguna lewat `ICurrentUser` (satu `Guid`), tidak memanggil `AuthService` atau `SettingsService`.
 - [ ] Administrator tidak membaca tabel akuntansi.
-- [ ] Putuskan nasib `NeondbContext`: gabungkan 3 tabel neraca saldo ke `AppDbContext`, atau tetapkan alasan tertulis mengapa harus terpisah.
 - [ ] Larang referensi silang lewat tes arsitektur.
 
 Selesai bila: tabel dependensi antar-modul hanya satu arah (Core → antarmuka identitas pengguna). |
