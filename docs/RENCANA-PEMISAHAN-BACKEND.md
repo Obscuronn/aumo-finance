@@ -17,7 +17,7 @@ backend/AumoBackend/
   - Application dan Api: belum.
 - [x] `Models/` dipecah: entitas persistensi ke `Infrastructure`, objek aturan ke `Domain`, model respons ke `Application`.
 - [x] `ViewModels/` dan `DTOs/` ditinjau: satu bentuk saja untuk respons.
-- [ ] Jaga aturan dependensi dengan tes arsitektur (mis. NetArchTest) atau pemeriksaan namespace di CI.
+- [x] Jaga aturan dependensi dengan tes arsitektur (mis. NetArchTest) atau pemeriksaan namespace di CI.
 - [ ] Putuskan proyek terpisah (`.Domain`, `.Application`) hanya jika aturan dependensi sering dilanggar. Bila belum terjadi, tetap satu proyek.
 
 Selesai bila: `Domain` tidak memiliki `using` ke EF Core atau ASP.NET; tes arsitektur hijau.
