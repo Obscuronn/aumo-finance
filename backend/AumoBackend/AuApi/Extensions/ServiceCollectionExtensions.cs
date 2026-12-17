@@ -1,6 +1,7 @@
 namespace AumoBackend.AuApi.Extensions;
 
 using System.Threading.RateLimiting;
+using AumoBackend.AuApplication.Interfaces;
 using AumoBackend.AuApplication.Services;
 using AumoBackend.AuApplication.Services.Auth;
 using AumoBackend.AuApplication.Services.ChartOfAccounts;
@@ -18,6 +19,7 @@ using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuApplication.Services.Reports.Worksheet;
 using AumoBackend.AuApplication.Services.Settings;
 using AumoBackend.AuApplication.Services.Storage;
+using AumoBackend.AuInfrastructure.Persistence;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -122,6 +124,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IJournalEntryService, JournalEntryService>();
         services.AddScoped<INotificationsService, NotificationsService>();
         services.AddScoped<IPeriodsService, PeriodsService>();
+        services.AddScoped<ISelectedPeriodService, SelectedPeriodService>();
         services.AddScoped<IGeneralLedgersService, GeneralLedgersService>();
         services.AddScoped<IFinancialStatementsService, FinancialStatementsService>();
         services.AddScoped<IJournalsService, JournalsService>();
