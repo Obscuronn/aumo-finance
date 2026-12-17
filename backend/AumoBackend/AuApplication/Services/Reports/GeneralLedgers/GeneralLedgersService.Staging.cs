@@ -99,19 +99,8 @@ public partial class GeneralLedgersService
 
     private async Task<AuDomain.Models.Period?> ResolveSelectedPeriodAsync(Guid userId)
     {
-        var p = await this.db.Periods.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId && x.IsSelected);
-        if (p != null)
-        {
-            return p;
-        }
-
-        var helper = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
-        if (helper == null)
-        {
-            return null;
-        }
-
-        return await this.db.Periods.AsNoTracking().FirstOrDefaultAsync(x => x.Id == helper.Id && x.UserId == userId);
+        return await this.db.Periods.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.UserId == userId && x.IsSelected);
     }
 
     internal static bool IsDebitNormal(string? type) =>

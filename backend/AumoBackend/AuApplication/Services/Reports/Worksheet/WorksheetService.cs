@@ -1,3 +1,4 @@
+using AumoBackend.AuApplication.Interfaces;
 namespace AumoBackend.AuApplication.Services.Reports.Worksheet;
 
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
@@ -11,11 +12,15 @@ using WorksheetEntity = AumoBackend.AuDomain.Models.Worksheet;
 public class WorksheetService : IWorksheetService
 {
     private readonly AppDbContext _db;
+    private readonly ISelectedPeriodService _selectedPeriodService;
     private readonly ITrialBalancesService _trialBalancesService;
 
-    public WorksheetService(AppDbContext db, ITrialBalancesService trialBalancesService)
+    public WorksheetService(
+        AppDbContext db,
+        ISelectedPeriodService selectedPeriodService, ITrialBalancesService trialBalancesService)
     {
         _db = db;
+        _selectedPeriodService = selectedPeriodService;
         _trialBalancesService = trialBalancesService;
     }
 

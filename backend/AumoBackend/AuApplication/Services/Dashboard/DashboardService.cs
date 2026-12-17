@@ -1,8 +1,6 @@
-using System.Globalization;
-
 namespace AumoBackend.AuApplication.Services.Dashboard;
 
-using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuApplication.Interfaces;
 using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +8,13 @@ using Microsoft.EntityFrameworkCore;
 public partial class DashboardService : IDashboardService
 {
     private readonly AppDbContext? db;
+    private readonly ISelectedPeriodService _selectedPeriodService;
+
+    public DashboardService(AppDbContext db, ISelectedPeriodService selectedPeriodService)
+    {
+        this.db = db;
+        _selectedPeriodService = selectedPeriodService;
+    }
 
     public async Task<DashboardDataDto> GetDashboardDataAsync(Guid userId, string period)
     {

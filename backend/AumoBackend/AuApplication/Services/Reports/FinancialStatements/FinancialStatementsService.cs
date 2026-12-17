@@ -1,3 +1,4 @@
+using AumoBackend.AuApplication.Interfaces;
 namespace AumoBackend.AuApplication.Services.Reports.FinancialStatements;
 
 using AumoBackend.AuApplication.Services.Reports.Worksheet;
@@ -8,15 +9,18 @@ using AumoBackend.AuInfrastructure.Data;
 public partial class FinancialStatementsService : IFinancialStatementsService
 {
     private readonly AppDbContext _db;
+    private readonly ISelectedPeriodService _selectedPeriodService;
     private readonly IWorksheetService _worksheetService;
     private readonly ILogger<FinancialStatementsService> _logger;
 
     public FinancialStatementsService(
         AppDbContext db,
+        ISelectedPeriodService selectedPeriodService,
         IWorksheetService worksheetService,
         ILogger<FinancialStatementsService> logger)
     {
         _db = db;
+        _selectedPeriodService = selectedPeriodService;
         _worksheetService = worksheetService;
         _logger = logger;
     }

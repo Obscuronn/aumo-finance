@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Reports.TrialBalances;
 
-using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuApplication.Interfaces;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +12,12 @@ public partial class TrialBalancesService : ITrialBalancesService
     private const string PostClosing = "post-closing";
 
     private readonly AppDbContext _db;
+    private readonly ISelectedPeriodService _selectedPeriodService;
 
-    public TrialBalancesService(AppDbContext db)
+    public TrialBalancesService(AppDbContext db, ISelectedPeriodService selectedPeriodService)
     {
         _db = db;
+        _selectedPeriodService = selectedPeriodService;
     }
 
     public async Task<Period?> ResolveSelectedPeriodAsync(Guid userId)

@@ -1,36 +1,22 @@
-namespace AumoBackend.AuApplication.Services.Periods;
-
 using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
-using AumoBackend.AuDomain.Helpers;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
+namespace AumoBackend.AuApplication.Services.Periods;
+
 public partial class PeriodsService : IPeriodsService
 {
-    private readonly AppDbContext db;
-    private readonly IJournalPostingService posting;
-    private readonly IGeneralLedgersService glService;
-    private readonly ITrialBalancesService trialBalances;
-    private readonly IJournalsService journals;
+    private readonly AppDbContext db = null!;
+    private readonly IJournalPostingService posting = null!;
+    private readonly IGeneralLedgersService glService = null!;
+    private readonly ITrialBalancesService trialBalances = null!;
+    private readonly IJournalsService journals = null!;
 
-    public PeriodsService(
-        AppDbContext db,
-        IJournalPostingService posting,
-        IGeneralLedgersService glService,
-        ITrialBalancesService trialBalances,
-        IJournalsService journals)
-    {
-        this.db = db;
-        this.posting = posting;
-        this.glService = glService;
-        this.trialBalances = trialBalances;
-        this.journals = journals;
-    }
 
     public async Task<GetPeriodsResponse> GetPeriodsAsync(Guid userId)
     {
@@ -51,11 +37,6 @@ public partial class PeriodsService : IPeriodsService
         var selectedPeriod = periods.FirstOrDefault(p => p.IsSelected);
         int? selectedPeriodId = selectedPeriod?.Id;
 
-        if (!selectedPeriodId.HasValue)
-        {
-            var selectedFromHelper = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
-            selectedPeriodId = selectedFromHelper?.Id;
-        }
 
         if (selectedPeriodId.HasValue)
         {

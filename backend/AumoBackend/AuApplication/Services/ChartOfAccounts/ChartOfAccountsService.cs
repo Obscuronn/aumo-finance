@@ -1,15 +1,18 @@
+using AumoBackend.AuApplication.Interfaces;
 using System.Globalization;
 
 namespace AumoBackend.AuApplication.Services.ChartOfAccounts;
 
-using AumoBackend.AuDomain.Helpers;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.AuInfrastructure.Persistence;
 using AumoBackend.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
-public class ChartOfAccountsService(AppDbContext db) : IChartOfAccountsService
+public class ChartOfAccountsService(AppDbContext db, ISelectedPeriodService selectedPeriodService, IWorksheetSnapshotInvalidator worksheetSnapshotInvalidator) : IChartOfAccountsService
 {
+    private readonly ISelectedPeriodService _selectedPeriodService = selectedPeriodService;
+    private readonly IWorksheetSnapshotInvalidator _worksheetSnapshotInvalidator = worksheetSnapshotInvalidator;
     public async Task<ChartOfAccountsListResponseDto> GetAccountsAsync(Guid userId, string? search, string? category)
     {
         var query = db.ChartOfAccounts.Where(a => a.UserId == userId);
