@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Auth;
 
 using System.Threading.Tasks;
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 using AumoBackend.ViewModels;
 
 public partial class AuthService

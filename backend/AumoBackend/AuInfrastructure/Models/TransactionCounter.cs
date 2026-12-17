@@ -1,4 +1,4 @@
-﻿namespace AumoBackend.AuDomain.Models;
+﻿namespace AumoBackend.AuInfrastructure.Models;
 
 using System;
 

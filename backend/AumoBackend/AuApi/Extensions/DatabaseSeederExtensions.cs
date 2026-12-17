@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApi.Extensions;
 
 using System.Security.Claims;
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

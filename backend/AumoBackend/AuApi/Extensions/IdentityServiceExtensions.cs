@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApi.Extensions;
 
 using System.Text;
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;

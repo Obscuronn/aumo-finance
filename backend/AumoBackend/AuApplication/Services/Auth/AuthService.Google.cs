@@ -3,7 +3,7 @@ namespace AumoBackend.AuApplication.Services.Auth;
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 using AumoBackend.ViewModels;
 using Google.Apis.Auth;
 using Microsoft.AspNetCore.Authentication;

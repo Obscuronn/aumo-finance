@@ -1,18 +1,15 @@
-﻿namespace AumoBackend.AuDomain.Models;
+﻿namespace AumoBackend.AuInfrastructure.Models;
 
 using System;
+using AumoBackend.AuApplication.Models;
 
-public partial class LoginActivity
+public partial class UserSession
 {
     public Guid Id { get; set; }
 
     public Guid UserId { get; set; }
 
-    public string ActivityType { get; set; } = null!;
-
-    public bool IsSuccess { get; set; }
-
-    public string Device { get; set; } = null!;
+    public string DeviceName { get; set; } = null!;
 
     public string Browser { get; set; } = null!;
 
@@ -24,7 +21,17 @@ public partial class LoginActivity
 
     public string UserAgent { get; set; } = null!;
 
+    public string RefreshTokenHash { get; set; } = null!;
+
+    public bool IsActive { get; set; }
+
+    public bool IsCurrent { get; set; }
+
     public DateTime CreatedAt { get; set; }
+
+    public DateTime LastActivityAt { get; set; }
+
+    public DateTime? RevokedAt { get; set; }
 
     public virtual ApplicationUser User { get; set; } = null!;
 }

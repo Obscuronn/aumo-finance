@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Notifications;
 
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 
 public interface INotificationsService
 {

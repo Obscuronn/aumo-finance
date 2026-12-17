@@ -7,7 +7,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using AumoBackend.AuApi.Extensions;
-using AumoBackend.AuDomain.Models;
+using AumoBackend.AuApplication.Models;
 using AumoBackend.ViewModels;
 using Microsoft.IdentityModel.Tokens;
 

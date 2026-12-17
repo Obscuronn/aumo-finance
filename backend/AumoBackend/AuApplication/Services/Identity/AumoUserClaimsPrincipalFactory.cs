@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Identity
 {
     using System.Security.Claims;
-    using AumoBackend.AuDomain.Models;
+    using AumoBackend.AuApplication.Models;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.Extensions.Options;
 

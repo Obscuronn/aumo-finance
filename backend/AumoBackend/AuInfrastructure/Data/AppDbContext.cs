@@ -1,11 +1,14 @@
 namespace AumoBackend.AuInfrastructure.Data;
 
+using AumoBackend.AuApplication.Models;
 using AumoBackend.AuDomain.Models;
+using AumoBackend.AuInfrastructure.Models;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using DataProtectionKeyEntity = Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey;
+using GeneralJournal = AumoBackend.AuDomain.Models.GeneralJournal;
 
 public partial class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>, IDataProtectionKeyContext
 {
