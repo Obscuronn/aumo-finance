@@ -8,7 +8,6 @@ public partial class PeriodsService
 {
     // Jika constructor berada di file partial lain, pindahkan deklarasi field & assignment
     // ini ke file partial utama agar tidak bentrok dengan constructor yang sudah ada.
-    private readonly SelectedPeriodService selectedPeriodService;
 
     // Daftar kolom harus sama dengan entity GeneralJournal (urutan bebas, nama = kolom tabel).
     private const string GeneralJournalColumns =
