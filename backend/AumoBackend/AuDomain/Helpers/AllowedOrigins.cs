@@ -1,4 +1,4 @@
-namespace AumoBackend.Helpers;
+namespace AumoBackend.AuDomain.Helpers;
 
 public static class AllowedOrigins
 {

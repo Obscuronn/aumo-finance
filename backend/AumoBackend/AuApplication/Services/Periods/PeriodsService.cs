@@ -5,9 +5,9 @@ using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Helpers;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 public partial class PeriodsService : IPeriodsService

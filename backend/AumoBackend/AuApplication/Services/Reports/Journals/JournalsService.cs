@@ -3,8 +3,8 @@ namespace AumoBackend.AuApplication.Services.Reports.Journals;
 using System.Globalization;
 using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
+using AumoBackend.AuDomain.Helpers;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Helpers;
 using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 

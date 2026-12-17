@@ -1,4 +1,4 @@
-namespace AumoBackend.Models;
+namespace AumoBackend.AuDomain.Models;
 
 using AumoBackend.AuDomain.Domain;
 

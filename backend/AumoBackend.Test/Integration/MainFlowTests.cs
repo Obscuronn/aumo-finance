@@ -6,8 +6,8 @@ using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>

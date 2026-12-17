@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Periods;
 
 using AumoBackend.AuDomain.Domain;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using Microsoft.EntityFrameworkCore;
 
 public partial class PeriodsService

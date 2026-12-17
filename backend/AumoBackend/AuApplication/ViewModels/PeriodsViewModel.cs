@@ -2,7 +2,7 @@ namespace AumoBackend.ViewModels;
 
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 
 public class OpenPeriodViewModel
 {

@@ -1,7 +1,7 @@
 using AumoBackend.AuInfrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace AumoBackend.Helpers;
+namespace AumoBackend.AuDomain.Helpers;
 
 /// <summary>
 /// Snapshot kertas kerja (tabel Worksheet) menjadi sumber laporan keuangan. Perubahan data yang tidak

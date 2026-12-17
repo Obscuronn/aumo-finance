@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Periods;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 
 public interface IPeriodsService
 {

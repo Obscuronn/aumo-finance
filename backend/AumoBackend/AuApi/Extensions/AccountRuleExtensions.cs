@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApi.Extensions;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using FluentValidation;
 
 internal static class AccountRuleExtensions

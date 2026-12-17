@@ -1,8 +1,8 @@
 namespace AumoBackend.AuApplication.Services.JournalEntry;
 
 using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 /// <inheritdoc cref="IJournalPostingService"/>

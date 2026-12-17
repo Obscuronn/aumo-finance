@@ -6,7 +6,7 @@ using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]

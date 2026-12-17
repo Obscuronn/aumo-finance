@@ -1,6 +1,6 @@
 namespace AumoBackend.Validators.ChartOfAccounts;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using FluentValidation;
 
 internal static class AccountRuleExtensions

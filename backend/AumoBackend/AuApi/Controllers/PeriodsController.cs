@@ -2,7 +2,7 @@ namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApi.Extensions;
 using AumoBackend.AuApplication.Services.Periods;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.Validators.Common;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;

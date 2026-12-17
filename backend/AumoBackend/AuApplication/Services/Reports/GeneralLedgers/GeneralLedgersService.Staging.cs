@@ -1,9 +1,9 @@
 namespace AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 
 using AumoBackend.AuDomain.Domain;
+using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Helpers;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 public partial class GeneralLedgersService

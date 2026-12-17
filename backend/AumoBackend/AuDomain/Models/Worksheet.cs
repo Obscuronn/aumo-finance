@@ -1,4 +1,4 @@
-namespace AumoBackend.Models;
+namespace AumoBackend.AuDomain.Models;
 
 /// <summary>
 /// Kertas kerja (worksheet) akuntansi per periode: satu baris per akun ditambah satu baris total

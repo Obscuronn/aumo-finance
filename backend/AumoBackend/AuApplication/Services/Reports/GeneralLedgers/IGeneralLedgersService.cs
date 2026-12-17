@@ -1,6 +1,6 @@
 namespace AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.ViewModels.Reports;
 
 public interface IGeneralLedgersService

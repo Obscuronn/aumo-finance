@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace AumoBackend.Helpers;
+namespace AumoBackend.AuDomain.Helpers;
 
 public static class RedirectHelper
 {

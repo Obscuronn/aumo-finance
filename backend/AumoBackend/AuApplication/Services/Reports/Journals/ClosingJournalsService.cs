@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApplication.Services.Reports.Journals;
 
-using AumoBackend.Helpers;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.ViewModels.Reports;
 using Microsoft.EntityFrameworkCore;
 

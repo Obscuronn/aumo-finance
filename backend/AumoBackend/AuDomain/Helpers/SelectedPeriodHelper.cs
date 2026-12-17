@@ -1,7 +1,7 @@
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Models;
 using Microsoft.EntityFrameworkCore;
-namespace AumoBackend.Helpers
+namespace AumoBackend.AuDomain.Helpers
 {
     public static class SelectedPeriodHelper
     {

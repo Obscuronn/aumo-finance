@@ -1,7 +1,7 @@
 namespace AumoBackend.Test.Unit;
 
 using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 
 public class AccountRulesTests
 {

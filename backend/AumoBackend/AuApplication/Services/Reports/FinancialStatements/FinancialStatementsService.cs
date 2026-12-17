@@ -1,9 +1,9 @@
 namespace AumoBackend.AuApplication.Services.Reports.FinancialStatements;
 
 using AumoBackend.AuApplication.Services.Reports.Worksheet;
+using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
-using AumoBackend.Helpers;
-using AumoBackend.Models;
 
 public partial class FinancialStatementsService : IFinancialStatementsService
 {

@@ -1,6 +1,6 @@
 namespace AumoBackend.Validators.Common;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 using FluentValidation;
 
 public class CreatePeriodRequestValidator : AbstractValidator<CreatePeriodRequest>

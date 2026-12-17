@@ -4,7 +4,7 @@ using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using AumoBackend.AuApplication.Services.Dashboard;
-using AumoBackend.Helpers;
+using AumoBackend.AuDomain.Helpers;
 using AumoBackend.Validators.Common;
 using AumoBackend.ViewModels;
 using FluentValidation;

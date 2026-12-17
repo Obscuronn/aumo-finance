@@ -1,7 +1,7 @@
 namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApplication.Services.Auth;
-using AumoBackend.Helpers;
+using AumoBackend.AuDomain.Helpers;
 using AumoBackend.Validators.Common;
 using AumoBackend.ViewModels;
 using Microsoft.AspNetCore.Authorization;

@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Unit;
 
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Models;
 
 public class PeriodLockTests
 {

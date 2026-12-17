@@ -1,8 +1,8 @@
 namespace AumoBackend.AuApplication.Services.Reports.FinancialStatements;
 
 using System.Globalization;
-using AumoBackend.Helpers;
-using AumoBackend.Models;
+using AumoBackend.AuDomain.Helpers;
+using AumoBackend.AuDomain.Models;
 using AumoBackend.ViewModels.Reports;
 
 public partial class FinancialStatementsService
