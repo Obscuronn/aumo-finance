@@ -1,5 +1,5 @@
 using System.Linq;
-using AumoBackend.AuApi;
+using System.Reflection;
 using NetArchTest.Rules;
 using Xunit;
 
@@ -13,7 +13,7 @@ public class LayerDependencyTests
     private const string ApiNs = "AumoBackend.AuApi";
 
     private static System.Reflection.Assembly TargetAssembly =>
-        System.Reflection.Assembly.Load("AumoBackend.AuApi");
+        Assembly.Load("AumoBackend");
 
     [Fact]
     public void Domain_Should_Not_Depend_On_Outer_Layers()
