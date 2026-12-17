@@ -32,8 +32,39 @@ public class MainFlowTests(PostgresFixture fixture)
         return new(db, posting, glService, trialBalances, journals, selectedPeriodService);
     }
 
-    private static Task<int> AccountIdAsync(AppDbContext db, Guid userId, int referenceNumber) =>
-        db.ChartOfAccounts.Where(a => a.UserId == userId && a.ReferenceNumber == referenceNumber).Select(a => a.Id).SingleAsync();
+    private static async Task<int> EnsureAccountAsync(
+        AppDbContext db,
+        Guid userId,
+        int referenceNumber,
+        string accountName,
+        string type,
+        string role = "Default")
+    {
+        var existingId = await db.ChartOfAccounts
+            .AsNoTracking()
+            .Where(a => a.UserId == userId && a.ReferenceNumber == referenceNumber)
+            .Select(a => (int?)a.Id)
+            .FirstOrDefaultAsync();
+
+        if (existingId.HasValue)
+        {
+            return existingId.Value;
+        }
+
+        var account = new ChartOfAccount
+        {
+            UserId = userId,
+            ReferenceNumber = referenceNumber,
+            AccountName = accountName,
+            Type = type,
+            Role = role,
+            IsActive = true,
+        };
+
+        db.ChartOfAccounts.Add(account);
+        await db.SaveChangesAsync();
+        return account.Id;
+    }
 
     private static Task PostAsync(AppDbContext db, Guid userId, DateTime date, int debitId, int creditId, decimal amount) =>
         TestPosting.For(db).PostAsync(new PostJournalCommand(
@@ -69,9 +100,9 @@ public class MainFlowTests(PostgresFixture fixture)
         Assert.True(selected is { Success: true });
 
         // 2. Catat jurnal: penjualan tunai 800 dan beban 300 (laba bersih 500).
-        int kasId = await AccountIdAsync(db, userId, KasCode);
-        int pendapatanId = await AccountIdAsync(db, userId, PendapatanCode);
-        int bebanId = await AccountIdAsync(db, userId, BebanCode);
+        int kasId = await EnsureAccountAsync(db, userId, KasCode, "Kas", "Assets", "CashAndEquivalents");
+        int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome");
+        int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense");
 
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), kasId, pendapatanId, 800m);
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
