@@ -1,3 +1,4 @@
+using AumoBackend.AuApplication.Interfaces;
 namespace AumoBackend.AuApplication.Services.Reports.Journals;
 
 using System.Globalization;
@@ -11,17 +12,20 @@ using Microsoft.EntityFrameworkCore;
 public partial class JournalsService : IJournalsService
 {
     private readonly AppDbContext _db;
+    private readonly ISelectedPeriodService _selectedPeriodService;
     private readonly ITrialBalancesService _trialBalancesService;
     private readonly IJournalPostingService _posting;
     private readonly ITransactionNumberService _transactionNumberService;
 
     public JournalsService(
         AppDbContext db,
+        ISelectedPeriodService selectedPeriodService,
         ITrialBalancesService trialBalancesService,
         IJournalPostingService posting,
         ITransactionNumberService transactionNumberService)
     {
         _db = db;
+        _selectedPeriodService = selectedPeriodService;
         _trialBalancesService = trialBalancesService;
         _posting = posting;
         _transactionNumberService = transactionNumberService;
@@ -29,7 +33,7 @@ public partial class JournalsService : IJournalsService
 
     async Task<JournalReportResult> IJournalsService.GetJournalAsync(Guid userId, string journalType)
     {
-        var period = await SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId);
+        var period = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
         if (period == null)
         {
             return new JournalReportResult { HasPeriodSelected = false };

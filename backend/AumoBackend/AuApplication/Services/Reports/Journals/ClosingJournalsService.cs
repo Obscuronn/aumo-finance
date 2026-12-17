@@ -9,7 +9,7 @@ public partial class JournalsService
 {
     public async Task<ClosingJournalReportResult> GetClosingJournalAsync(Guid userId)
     {
-        var period = await SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId);
+        var period = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
         if (period == null)
         {
             return new ClosingJournalReportResult { HasPeriodSelected = false };

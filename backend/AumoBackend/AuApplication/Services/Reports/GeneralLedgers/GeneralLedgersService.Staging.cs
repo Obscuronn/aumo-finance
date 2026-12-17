@@ -105,7 +105,7 @@ public partial class GeneralLedgersService
             return p;
         }
 
-        var helper = await SelectedPeriodHelper.GetSelectedPeriodAsync(this.db, userId);
+        var helper = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
         if (helper == null)
         {
             return null;

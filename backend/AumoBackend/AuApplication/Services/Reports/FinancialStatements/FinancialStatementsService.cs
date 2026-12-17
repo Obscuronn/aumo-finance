@@ -22,7 +22,7 @@ public partial class FinancialStatementsService : IFinancialStatementsService
     }
 
     public Task<Period?> GetSelectedPeriodAsync(Guid userId)
-        => SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId);
+        => _selectedPeriodService.GetSelectedPeriodAsync(userId);
 
     // Satu baris akun dari kolom "Neraca Saldo Disesuaikan" kertas kerja. NetBalance berada di sisi
     // normal akun (debit - kredit untuk akun bersaldo normal debit, sebaliknya untuk kredit).

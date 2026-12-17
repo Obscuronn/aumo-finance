@@ -130,6 +130,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IJournalsService, JournalsService>();
         services.AddScoped<ITrialBalancesService, TrialBalancesService>();
         services.AddScoped<IWorksheetService, WorksheetService>();
+        services.AddScoped<IWorksheetSnapshotInvalidator, WorksheetSnapshotInvalidator>();
         services.AddScoped<ISettingsService, SettingsService>();
         services.AddScoped<ISummaryService, SummaryService>();
 

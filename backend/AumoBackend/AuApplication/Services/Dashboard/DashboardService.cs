@@ -13,7 +13,7 @@ public partial class DashboardService : IDashboardService
 
     public async Task<DashboardDataDto> GetDashboardDataAsync(Guid userId, string period)
     {
-        var activePeriod = await SelectedPeriodHelper.GetSelectedPeriodAsync(this.db, userId);
+        var activePeriod = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
 
         int year = activePeriod?.StartDate.Year ?? DateTime.UtcNow.Year;
 

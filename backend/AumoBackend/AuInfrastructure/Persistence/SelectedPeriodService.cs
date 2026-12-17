@@ -26,16 +26,13 @@ public sealed class SelectedPeriodService(AppDbContext db) : ISelectedPeriodServ
             return;
         }
 
-        var userPeriods = await db.Periods
-            .Where(p => p.UserId == userId)
-            .ToListAsync(cancellationToken);
+        await db.Periods
+            .Where(p => p.UserId == userId && p.IsSelected)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.IsSelected, false), cancellationToken);
 
-        foreach (var period in userPeriods)
-        {
-            period.IsSelected = period.Id == periodId;
-        }
-
-        await db.SaveChangesAsync(cancellationToken);
+        await db.Periods
+            .Where(p => p.Id == periodId && p.UserId == userId)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.IsSelected, true), cancellationToken);
     }
 
     public async Task ClearSelectionAsync(Guid userId, CancellationToken cancellationToken = default)

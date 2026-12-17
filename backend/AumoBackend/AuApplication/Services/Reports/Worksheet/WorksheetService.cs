@@ -21,7 +21,7 @@ public class WorksheetService : IWorksheetService
 
     public async Task<WorksheetResult> GetWorksheetAsync(Guid userId)
     {
-        var period = await SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId);
+        var period = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
         if (period == null)
         {
             return new WorksheetResult { HasPeriodSelected = false };

@@ -53,7 +53,7 @@ public partial class PeriodsService : IPeriodsService
 
         if (!selectedPeriodId.HasValue)
         {
-            var selectedFromHelper = await SelectedPeriodHelper.GetSelectedPeriodAsync(this.db, userId);
+            var selectedFromHelper = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
             selectedPeriodId = selectedFromHelper?.Id;
         }
 

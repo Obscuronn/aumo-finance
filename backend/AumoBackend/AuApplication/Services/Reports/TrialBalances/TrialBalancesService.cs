@@ -26,7 +26,7 @@ public partial class TrialBalancesService : ITrialBalancesService
             return selected;
         }
 
-        var helper = await SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId);
+        var helper = await _selectedPeriodService.GetSelectedPeriodAsync(userId);
         if (helper == null)
         {
             return null;

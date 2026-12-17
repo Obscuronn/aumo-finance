@@ -31,7 +31,7 @@ public class ChartOfAccountsService(AppDbContext db) : IChartOfAccountsService
             .ToListAsync();
 
         var accountIds = loadedAccounts.Select(a => a.Id).ToList();
-        var currentPeriod = await SelectedPeriodHelper.GetSelectedPeriodAsync(db, userId)
+        var currentPeriod = await _selectedPeriodService.GetSelectedPeriodAsync(userId)
             ?? await db.Periods
                 .AsNoTracking()
                 .Where(p => p.UserId == userId)
@@ -201,7 +201,7 @@ public class ChartOfAccountsService(AppDbContext db) : IChartOfAccountsService
         try
         {
             await db.SaveChangesAsync();
-            await WorksheetSnapshot.InvalidateAsync(db, userId);
+            await _worksheetSnapshotInvalidator.InvalidateAsync(userId);
             return Success($"Account '{account.AccountName}' successfully updated.");
         }
         catch (Exception ex)
@@ -230,7 +230,7 @@ public class ChartOfAccountsService(AppDbContext db) : IChartOfAccountsService
         {
             db.ChartOfAccounts.Remove(entity);
             await db.SaveChangesAsync();
-            await WorksheetSnapshot.InvalidateAsync(db, userId);
+            await _worksheetSnapshotInvalidator.InvalidateAsync(userId);
             return Success($"Account '{entity.AccountName}' successfully deleted.");
         }
         catch (Exception ex)

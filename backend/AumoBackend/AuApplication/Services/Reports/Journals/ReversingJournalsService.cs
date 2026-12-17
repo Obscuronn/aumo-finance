@@ -19,7 +19,7 @@ public partial class JournalsService
             throw new DomainRuleViolation("Pilih minimal satu jurnal penyesuaian yang akan dibalik.");
         }
 
-        var period = await SelectedPeriodHelper.GetSelectedPeriodAsync(_db, userId)
+        var period = await _selectedPeriodService.GetSelectedPeriodAsync(userId)
             ?? throw new DomainRuleViolation("Belum ada periode akuntansi yang dipilih.");
 
         if (period.IsClosed)
