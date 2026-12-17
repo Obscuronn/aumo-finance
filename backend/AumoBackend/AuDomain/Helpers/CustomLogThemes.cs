@@ -1,5 +1,7 @@
 using Serilog.Sinks.SystemConsole.Themes;
 
+namespace AumoBackend.AuDomain.Helpers;
+
 public static class CustomLogThemes
 {
     // Definisi Kode Warna ANSI
