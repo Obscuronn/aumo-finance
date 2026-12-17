@@ -3,11 +3,11 @@ namespace AumoBackend.Test.Integration;
 using AumoBackend.AuApplication.Services.JournalEntry;
 using AumoBackend.AuApplication.Services.Periods;
 using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
-using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.AuInfrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
@@ -23,10 +23,7 @@ public class MainFlowTests(PostgresFixture fixture)
 
     private static PeriodsService PeriodsFor(AppDbContext db)
     {
-        var posting = TestPosting.For(db);
-        var trialBalances = new TrialBalancesService(db);
-        var journals = new JournalsService(db, trialBalances, posting, new TransactionNumberService(db));
-        return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
+        return new(db, new SelectedPeriodService(db));
     }
 
     private static Task<int> AccountIdAsync(AppDbContext db, Guid userId, int referenceNumber) =>
@@ -97,7 +94,7 @@ public class MainFlowTests(PostgresFixture fixture)
         Assert.Equal(300m, temporary.Data.Accounts.Single(a => a.AccountId == bebanId).EndingBalance);
 
         // 4. Neraca saldo sebelum penyesuaian: seimbang, dan sama dengan angka buku besar.
-        var trialBalances = new TrialBalancesService(db);
+        var trialBalances = new TrialBalancesService(db, new SelectedPeriodService(db));
         var period = await trialBalances.ResolveSelectedPeriodAsync(userId);
         Assert.NotNull(period);
         var unadjusted = await trialBalances.BuildUnadjustedTrialBalanceAsync(userId, period!);

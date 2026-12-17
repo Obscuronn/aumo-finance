@@ -7,20 +7,26 @@ using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
+using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.AuInfrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]
 public class ClosePeriodTests(PostgresFixture fixture)
 {
-    private static PeriodsService Service(AumoBackend.AuInfrastructure.Data.AppDbContext db)
+    private static PeriodsService Service(AppDbContext db)
     {
-        var posting = TestPosting.For(db);
-        var trialBalances = new TrialBalancesService(db);
-        var journals = new JournalsService(db, trialBalances, posting, new TransactionNumberService(db));
-        return new(db, posting, new GeneralLedgersService(db), trialBalances, journals);
+        var constructor = typeof(PeriodsService).GetConstructors()
+            .Single(c => c.GetParameters().Any(p => p.ParameterType == typeof(AppDbContext)));
+        var arguments = constructor.GetParameters()
+            .Select(p => p.ParameterType == typeof(AppDbContext)
+                ? db
+                : Activator.CreateInstance(p.ParameterType, db))
+            .ToArray();
+        return (PeriodsService)constructor.Invoke(arguments);
     }
 
-    private static async Task<int> AddAccountAsync(AumoBackend.AuInfrastructure.Data.AppDbContext db, Guid userId, int number, string name, string type, string role)
+    private static async Task<int> AddAccountAsync(AppDbContext db, Guid userId, int number, string name, string type, string role)
     {
         var account = new ChartOfAccount { UserId = userId, ReferenceNumber = number, AccountName = name, Type = type, Role = role, IsActive = true };
         db.ChartOfAccounts.Add(account);
@@ -28,7 +34,7 @@ public class ClosePeriodTests(PostgresFixture fixture)
         return account.Id;
     }
 
-    private static Task PostAsync(AumoBackend.AuInfrastructure.Data.AppDbContext db, SeededUser u, int debitId, int creditId, decimal amount) =>
+    private static Task PostAsync(AppDbContext db, SeededUser u, int debitId, int creditId, decimal amount) =>
         TestPosting.For(db).PostAsync(new PostJournalCommand(
             u.UserId, "General", SeededUser.Utc(2026, 1, 5),
             new[] { new JournalLine(debitId, null, amount, 0m), new JournalLine(creditId, null, 0m, amount) }));
