@@ -16,7 +16,7 @@ backend/AumoBackend/
   - Infrastructure: `Data/` dan `Migrations/` dipindah ke `Infrastructure/` beserta namespace (selesai; sisa: penyimpanan avatar, email, pasar data).
   - Application dan Api: belum.
 - [x] `Models/` dipecah: entitas persistensi ke `Infrastructure`, objek aturan ke `Domain`, model respons ke `Application`.
-- [ ] `ViewModels/` dan `DTOs/` ditinjau: satu bentuk saja untuk respons.
+- [x] `ViewModels/` dan `DTOs/` ditinjau: satu bentuk saja untuk respons.
 - [ ] Jaga aturan dependensi dengan tes arsitektur (mis. NetArchTest) atau pemeriksaan namespace di CI.
 - [ ] Putuskan proyek terpisah (`.Domain`, `.Application`) hanya jika aturan dependensi sering dilanggar. Bila belum terjadi, tetap satu proyek.
 
