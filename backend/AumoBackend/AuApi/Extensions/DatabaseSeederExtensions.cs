@@ -1,3 +1,4 @@
+using AumoBackend.AuInfrastructure.Models;
 namespace AumoBackend.AuApi.Extensions;
 
 using System.Security.Claims;

@@ -1,3 +1,5 @@
+using AumoBackend.AuInfrastructure.Models;
+using AumoBackend.AuApplication.Options;
 namespace AumoBackend.AuApi.Extensions;
 
 using System.Text;
