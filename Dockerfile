@@ -41,18 +41,24 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build --config Release -j$(nproc)
 
 # ==========================================
-# STAGE 2: Build ASP.NET Core Backend
+# STAGE 2: Build ASP.NET Core Backend (Clean Architecture)
 # ==========================================
 FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS dotnet-builder
 WORKDIR /src
 
-# Copy csproj & restore dependensi (Cache Layer)
-COPY backend/AumoBackend/*.csproj ./backend/AumoBackend/
-RUN dotnet restore ./backend/AumoBackend/AumoBackend.csproj
+# Copy solution, Directory.Build.props, dan semua .csproj (Cache Layer)
+COPY backend/AumoBackend/AumoBackend.slnx ./backend/AumoBackend/
+COPY backend/AumoBackend/Directory.Build.props ./backend/AumoBackend/
+COPY backend/AumoBackend/AuDomain/AuDomain.csproj ./backend/AumoBackend/AuDomain/
+COPY backend/AumoBackend/AuApplication/AuApplication.csproj ./backend/AumoBackend/AuApplication/
+COPY backend/AumoBackend/AuInfrastructure/AuInfrastructure.csproj ./backend/AumoBackend/AuInfrastructure/
+COPY backend/AumoBackend/AuApi/AuApi.csproj ./backend/AumoBackend/AuApi/
 
-# Copy source code backend & publish
+RUN dotnet restore ./backend/AumoBackend/AumoBackend.slnx
+
+# Copy seluruh source code backend & publish entry point AuApi
 COPY backend/AumoBackend/ ./backend/AumoBackend/
-RUN dotnet publish ./backend/AumoBackend/AumoBackend.csproj -c Release -o /app/dotnet-build --no-restore
+RUN dotnet publish ./backend/AumoBackend/AuApi/AuApi.csproj -c Release -o /app/dotnet-build --no-restore
 
 # ==========================================
 # STAGE 3: Build Frontend (SPA)
@@ -99,13 +105,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpoconetssl80 \
     && rm -rf /var/lib/apt/lists/* \
     && ldconfig
-    
+
 WORKDIR /app
 
 # Copy binary C++ Archiver dari cpp-builder (libpqxx sudah tertanam secara static)
 COPY --from=cpp-builder /src/build/archiver-service /usr/local/bin/archiver-service
 
-# Copy hasil build .NET Core API & VueJS Frontend
+# Copy hasil build .NET Core API (AuApi) & Frontend
 COPY --from=dotnet-builder /app/dotnet-build ./backend
 COPY --from=frontend-builder /app/dist ./frontend-dist
 
