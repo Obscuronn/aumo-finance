@@ -1,0 +1,21 @@
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.Logging;
+
+global using AumoBackend.AuInfrastructure.Models;
+global using AumoBackend.AuApplication.Interfaces;
+global using AumoBackend.AuApplication.Services;
+global using AumoBackend.AuApplication.Services.ChartOfAccounts;
+global using AumoBackend.AuApplication.Services.Dashboard;
+global using AumoBackend.AuApplication.Services.Health;
+global using AumoBackend.AuApplication.Services.Home;
+global using AumoBackend.AuApplication.Services.Notifications;
+global using AumoBackend.AuApplication.Services.JournalEntry;
+global using AumoBackend.AuApplication.Services.Periods;
+global using AumoBackend.AuApplication.Services.Storage;
+global using AumoBackend.AuApplication.Services.Reports.FinancialStatements;
+global using AumoBackend.AuApplication.Services.Reports.Journals;
+global using AumoBackend.AuApplication.Services.Reports.Summary;
+global using AumoBackend.AuApplication.Services.Reports.TrialBalances;
+global using AumoBackend.AuApplication.Services.Reports.Worksheet;
+global using AumoBackend.AuApplication.Options;

@@ -1,4 +1,4 @@
-namespace AumoBackend.AuInfrastructure.Services.Auth;
+namespace AumoBackend.AuApplication.Services.Auth;
 
 using System.Security.Claims;
 using System.Threading.Tasks;

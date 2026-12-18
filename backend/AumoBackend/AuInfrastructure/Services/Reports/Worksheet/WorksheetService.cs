@@ -78,7 +78,8 @@ public class WorksheetService : IWorksheetService
             };
 
             // Akun temporer masuk Laba Rugi, akun permanen masuk Posisi Keuangan.
-            if (AccountClassificationHelper.IsTemporary(account.Type))
+            if (Enum.TryParse<AccountClassification>(account.Type, true, out var cls)
+                && AccountClassificationHelper.IsTemporary(cls))
             {
                 row.IncomeStatementDebit = aDebit;
                 row.IncomeStatementCredit = aCredit;

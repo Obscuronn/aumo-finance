@@ -1,3 +1,4 @@
+using AumoBackend.AuApplication.Services.Auth;
 namespace AumoBackend.AuInfrastructure.Services.Auth;
 
 using System.Threading.Tasks;

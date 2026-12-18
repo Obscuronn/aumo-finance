@@ -95,7 +95,7 @@ public partial class TrialBalancesService
         var rows = new List<TrialBalancesRow>();
         foreach (var account in accounts)
         {
-            var isPermanent = !string.IsNullOrEmpty(account.Type) && AccountClassificationHelper.IsPermanent(account.Type);
+            var isPermanent = !string.IsNullOrEmpty(account.Type) && Enum.TryParse<AumoBackend.AuDomain.Models.AccountClassification>(account.Type, true, out var __cls) && AccountClassificationHelper.IsPermanent(__cls);
             if (permanentOnly && !isPermanent)
             {
                 continue;

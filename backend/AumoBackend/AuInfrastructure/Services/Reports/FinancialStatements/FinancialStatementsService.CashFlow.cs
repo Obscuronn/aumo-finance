@@ -30,7 +30,7 @@ public partial class FinancialStatementsService
 
             int.TryParse(r.ReferenceNumber, NumberStyles.Integer, CultureInfo.InvariantCulture, out var refNum);
 
-            if (AccountClassificationHelper.IsTemporary(r.Type) || refNum >= 400)
+            if (Enum.TryParse<AumoBackend.AuDomain.Models.AccountClassification>(r.Type, true, out var __cls) && AccountClassificationHelper.IsTemporary(__cls) || refNum >= 400)
             {
                 continue;
             }

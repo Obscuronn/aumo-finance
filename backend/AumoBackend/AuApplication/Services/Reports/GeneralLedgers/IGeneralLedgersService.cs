@@ -1,4 +1,4 @@
-namespace AumoBackend.AuInfrastructure.Services.Reports.GeneralLedgers;
+namespace AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 
 using AumoBackend.AuApplication.ViewModels.Reports;
 using AumoBackend.AuDomain.Models;

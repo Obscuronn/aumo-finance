@@ -10,6 +10,7 @@ public partial class JournalsService
 {
     private const string AdjustingType = "Adjusting";
     private const string ReversingType = "Reversing";
+    private const string PostedStatus = "Posted";
 
     public async Task<List<GeneralJournalResponseDto>> CreateReversingAsync(Guid userId, CreateReversingRequest request)
     {
@@ -111,7 +112,7 @@ public partial class JournalsService
             JournalType = ReversingType,
             EntryDate = reversalDate,
             UserId = userId,
-            Status = GeneralJournalWriter.PostedStatus,
+            Status = PostedStatus,
             IsLocked = false,
             CreatedAt = createdAt,
             Lines = c.Rows.Select(l => new GeneralJournalLineDto

@@ -1,4 +1,4 @@
-namespace AumoBackend.AuInfrastructure.Services.Settings;
+namespace AumoBackend.AuApplication.Services.Settings;
 
 using System;
 using System.Security.Claims;

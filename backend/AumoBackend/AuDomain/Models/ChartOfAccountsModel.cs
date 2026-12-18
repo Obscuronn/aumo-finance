@@ -104,7 +104,7 @@ public static class AccountClassificationHelper
     public static bool IsKnownAccountType(string? type)
         => AccountType.IsKnown(type);
 
-    internal static bool ValidateReferenceNumber(string type, int referenceNumber)
+    public static bool ValidateReferenceNumber(string type, int referenceNumber)
     {
         return AccountType.IsReferenceNumberValid(type, referenceNumber);
     }
