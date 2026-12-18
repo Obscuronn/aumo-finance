@@ -23,8 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AumoBackend\AumoBackend.csproj" />
-  </ItemGroup>
+</ItemGroup>
 
   <ItemGroup>
     <Using Include="Xunit" />

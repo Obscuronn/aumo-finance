@@ -1,0 +1,8 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="AuDomain/AuDomain.csproj" />
+        <Project Path="AuApplication/AuApplication.csproj" />
+        <Project Path="AuInfrastructure/AuInfrastructure.csproj" />
+        <Project Path="AuApi/AuApi.csproj" />
+    </Folder>
+</Solution>
