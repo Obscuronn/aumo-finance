@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -37,4 +38,4 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
-</Project>
+<ItemGroup><ProjectReference Include="..\AumoBackend\AuDomain\AuDomain.csproj" /><ProjectReference Include="..\AumoBackend\AuApplication\AuApplication.csproj" /><ProjectReference Include="..\AumoBackend\AuInfrastructure\AuInfrastructure.csproj" /><ProjectReference Include="..\AumoBackend\AuApi\AuApi.csproj" /></ItemGroup></Project>

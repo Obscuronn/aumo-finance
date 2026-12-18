@@ -61,34 +61,7 @@ COPY backend/AumoBackend/ ./backend/AumoBackend/
 RUN dotnet publish ./backend/AumoBackend/AuApi/AuApi.csproj -c Release -o /app/dotnet-build --no-restore
 
 # ==========================================
-# STAGE 3: Build Frontend (SPA)
-# ==========================================
-FROM node:26-alpine AS frontend-builder
-WORKDIR /app
-
-# Enable Corepack & pastikan pnpm terpasang dengan cepat
-RUN npm install -g pnpm@latest
-
-# Copy manifest dependensi
-COPY frontend/package.json frontend/pnpm-lock.yaml* frontend/pnpm-workspace.yaml* ./
-
-# Install dependensi dengan cache mount agar build super cepat
-RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile
-
-# Copy seluruh source code frontend
-COPY frontend/ ./
-
-ARG PUBLIC_GOOGLE_CLIENT_ID
-ARG NEXT_PUBLIC__GOOGLE_CLIENT_ID
-ENV PUBLIC_GOOGLE_CLIENT_ID=${PUBLIC_GOOGLE_CLIENT_ID:-$NEXT_PUBLIC__GOOGLE_CLIENT_ID}
-ARG VITE_GOOGLE_CLIENT_ID
-ENV VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
-
-RUN pnpm run build
-
-# ==========================================
-# STAGE 4: Runtime Environment
+# STAGE 3: Runtime Environment (Backend + Archiver)
 # ==========================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runner
 
@@ -111,9 +84,8 @@ WORKDIR /app
 # Copy binary C++ Archiver dari cpp-builder (libpqxx sudah tertanam secara static)
 COPY --from=cpp-builder /src/build/archiver-service /usr/local/bin/archiver-service
 
-# Copy hasil build .NET Core API (AuApi) & Frontend
+# Copy hasil build .NET Core API (AuApi)
 COPY --from=dotnet-builder /app/dotnet-build ./backend
-COPY --from=frontend-builder /app/dist ./frontend-dist
 
 # Bersihkan config default Nginx (port 80)
 RUN rm -rf /etc/nginx/sites-enabled/* /etc/nginx/sites-available/* /etc/nginx/conf.d/*
