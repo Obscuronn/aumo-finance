@@ -1,4 +1,4 @@
-namespace AumoBackend.AuApplication.Services.Reports.FinancialStatements;
+namespace AumoBackend.AuInfrastructure.Services.Reports.FinancialStatements;
 
 using System.Globalization;
 using AumoBackend.AuApplication.ViewModels.Reports;

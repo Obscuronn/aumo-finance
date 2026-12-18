@@ -1,5 +1,6 @@
 namespace AumoBackend.Validators.ChartOfAccounts;
 
+using System.Globalization;
 using AumoBackend.AuApplication.ViewModels;
 using AumoBackend.AuDomain.Models;
 using FluentValidation;
@@ -13,7 +14,7 @@ public class UpdateAccountRequestValidator : AbstractValidator<UpdateAccountRequ
         this.RuleFor(x => x.Role!).MustBeValidAccountRole();
 
         this.RuleFor(x => x.ReferenceNumber)
-            .Must((r, n) => AccountClassificationHelper.ValidateReferenceNumber(r.Type, n))
+            .Must(n => AccountClassificationHelper.ValidateReferenceNumber(n.ToString(CultureInfo.InvariantCulture)))
             .When(x => AccountClassificationHelper.IsKnownAccountType(x.Type))
             .WithMessage(r => $"Invalid reference number {r.ReferenceNumber} for category {r.Type}.");
     }

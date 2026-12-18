@@ -1,4 +1,4 @@
-namespace AumoBackend.AuApplication.Services.Reports.TrialBalances;
+namespace AumoBackend.AuInfrastructure.Services.Reports.TrialBalances;
 
 using System.Linq.Expressions;
 using AumoBackend.AuApplication.ViewModels.Reports;
