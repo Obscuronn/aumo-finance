@@ -1,6 +1,6 @@
 namespace AumoBackend.Test.Integration;
 
-using AumoBackend.AuInfrastructure.Services.Periods;
+using AumoBackend.AuDomain.Models;
 using Microsoft.EntityFrameworkCore;
 
 public partial class MainFlowTests
