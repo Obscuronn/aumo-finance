@@ -40,7 +40,10 @@ public static class ApiAndCorsExtensions
             });
         });
 
+        // Validator tersebar di tiga proyek sejak pemecahan csproj; semuanya harus dipindai.
         services.AddValidatorsFromAssemblyContaining<Program>();
+        services.AddValidatorsFromAssemblyContaining<AumoBackend.AuApplication.ViewModels.CreateJournalEntryRequest>();
+        services.AddValidatorsFromAssemblyContaining<AumoBackend.AuInfrastructure.Validators.Settings.AvatarFileValidator>();
 
         return services;
     }
