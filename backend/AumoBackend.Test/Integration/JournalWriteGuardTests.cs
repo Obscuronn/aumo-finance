@@ -76,15 +76,19 @@ public class JournalWriteGuardTests
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            var candidate = Path.Combine(dir.FullName, "AumoBackend", "AumoBackend.csproj");
-            if (File.Exists(candidate))
+            var backendRoot = Path.Combine(dir.FullName, "AumoBackend");
+            var apiProject = Path.Combine(backendRoot, "AuApi", "AuApi.csproj");
+            var appProject = Path.Combine(backendRoot, "AuApplication", "AuApplication.csproj");
+
+            if (File.Exists(apiProject) && File.Exists(appProject))
             {
-                return Path.GetDirectoryName(candidate)!;
+                return backendRoot;
             }
 
             dir = dir.Parent;
         }
 
-        throw new DirectoryNotFoundException("Folder proyek AumoBackend tidak ditemukan dari " + AppContext.BaseDirectory);
+        throw new DirectoryNotFoundException(
+            "Folder proyek AumoBackend (AuApi/AuApplication) tidak ditemukan dari " + AppContext.BaseDirectory);
     }
 }
