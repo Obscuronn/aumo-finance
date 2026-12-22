@@ -65,15 +65,16 @@ public partial class MainFlowTests
         RetainedEarningsAccountName = "Laba Ditahan",
     };
 
-    private static async Task<string> BuildCloseDiagnosticsAsync(
-        AumoBackend.AuInfrastructure.Persistence.AumoDbContext db,
+    private static async Task<string> BuildCloseDiagnosticsAsync<TDbContext>(
+        TDbContext db,
         Guid userId,
         int periodId)
+        where TDbContext : DbContext
     {
         var sb = new StringBuilder();
         sb.AppendLine($"--- DIAG userId={userId} periodId={periodId} ---");
 
-        var accounts = await db.ChartOfAccounts
+        var accounts = await db.Set<ChartOfAccount>()
             .AsNoTracking()
             .Where(a => a.UserId == userId)
             .OrderBy(a => a.ReferenceNumber)
@@ -86,7 +87,7 @@ public partial class MainFlowTests
             sb.AppendLine($"  [{a.Id}] {a.ReferenceNumber} {a.AccountName} Type={a.Type} Role={a.Role} Active={a.IsActive}");
         }
 
-        var journals = await db.GeneralJournals
+        var journals = await db.Set<GeneralJournal>()
             .AsNoTracking()
             .Where(j => j.UserId == userId)
             .OrderBy(j => j.EntryDate)
