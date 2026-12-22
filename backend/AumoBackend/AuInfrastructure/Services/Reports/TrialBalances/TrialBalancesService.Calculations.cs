@@ -171,7 +171,11 @@ public partial class TrialBalancesService
         }
 
         reRow.NetBalance = endingRe;
-        reRow.Debit = endingRe < 0m ? -endingRe : 0m;
-        reRow.Credit = endingRe > 0m ? endingRe : 0m;
+        reRow.Debit = reRow.NormalBalanceIsDebit
+            ? (endingRe > 0m ? endingRe : 0m)
+            : (endingRe < 0m ? -endingRe : 0m);
+        reRow.Credit = reRow.NormalBalanceIsDebit
+            ? (endingRe < 0m ? -endingRe : 0m)
+            : (endingRe > 0m ? endingRe : 0m);
     }
 }
