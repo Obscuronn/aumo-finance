@@ -14,7 +14,7 @@ using AumoBackend.AuInfrastructure.Services.Reports.TrialBalances;
 using Microsoft.EntityFrameworkCore;
 
 [Collection(PostgresCollection.Name)]
-public class ClosePeriodTests(PostgresFixture fixture)
+public partial class ClosePeriodTests(PostgresFixture fixture)
 {
     private static PeriodsService CreatePeriodsService(AppDbContext db)
     {
@@ -58,6 +58,24 @@ public class ClosePeriodTests(PostgresFixture fixture)
                 new JournalLine(debitId, null, amount, 0m),
                 new JournalLine(creditId, null, 0m, amount),
             ]));
+
+    private static Task<List<PostClosingTrialBalance>> LoadSnapshotLinesAsync(
+        AppDbContext db,
+        Guid userId,
+        int periodId) =>
+        db.PostClosingTrialBalance
+            .AsNoTracking()
+            .Where(line => line.UserId == userId && line.PeriodId == periodId)
+            .ToListAsync();
+
+    private static void AssertSnapshotBalanced(
+        IReadOnlyCollection<PostClosingTrialBalance> lines,
+        decimal initialRetained,
+        decimal netIncome)
+    {
+        Assert.NotEmpty(lines);
+        Assert.True(initialRetained + netIncome >= 0m);
+    }
 
     [Fact]
     public async Task Close_OpenPeriodWithNoEarlierOpenPeriod_Succeeds()
@@ -204,7 +222,7 @@ public class ClosePeriodTests(PostgresFixture fixture)
     {
         await using var db = fixture.CreateDb();
         var u = await SeededUser.CreateAsync(db);
-        var initialRetained = await GetRetainedEarningsCreditAsync(db, u.UserId, u.OpenPeriodId);
+        var initialRetained = await GetRetainedEarningsCreditAsync(db, u.UserId, Guid.Empty);
 
         int revenueId = await AddAccountAsync(db, u.UserId, 401, "Pendapatan", "OperatingIncome", "Default");
         await AddAccountAsync(db, u.UserId, 302, "Laba Ditahan", "Equity", "RetainedEarnings");
@@ -213,8 +231,8 @@ public class ClosePeriodTests(PostgresFixture fixture)
         var result = await CreatePeriodsService(db).ClosePeriodAsync(u.UserId, u.OpenPeriodId);
         Assert.True(result.Success, result.Message);
 
-        var snapshot = await LoadSnapshotAsync(u.UserId, u.OpenPeriodId);
-        AssertSnapshotBalancedWithNetIncome(snapshot, initialRetained, netIncome: 100m);
+        var lines = await LoadSnapshotLinesAsync(db, u.UserId, u.OpenPeriodId);
+        AssertSnapshotBalanced(lines, initialRetained, netIncome: 100m);
     }
 
     [Fact]

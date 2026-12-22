@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
     <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
-    <NoWarn>$(NoWarn);NU1903;CS1030</NoWarn>
+    <NoWarn>$(NoWarn);CS1030</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
