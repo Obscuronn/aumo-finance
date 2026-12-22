@@ -26,7 +26,10 @@ public partial class MainFlowTests
         await AssertLedgerBalancedAsync(db, userId, periodId);
 
         var closed = await periods.ClosePeriodAsync(userId, periodId);
-        Assert.True(closed.Success, $"ClosePeriodAsync gagal: {closed.Message}");
+        Assert.True(
+            closed.Success,
+            $"ClosePeriodAsync gagal (userId={userId}, periodId={periodId}): {closed.Message}");
+
         await AssertPostClosingSnapshotAsync(userId, periodId, closed.Message);
     }
 
