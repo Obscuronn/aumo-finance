@@ -46,7 +46,7 @@ public partial class MainFlowTests
     };
 
     private async Task<(int KasId, int PendapatanId, int BebanId)> SeedAccountsAsync(
-        AumoDbContext db, Guid userId)
+        dynamic db, Guid userId)
     {
         await EnsureAccountAsync(db, userId, 301, "Laba Ditahan", "Equity", "RetainedEarnings");
         int kasId = await EnsureAccountAsync(db, userId, KasCode, "Kas", "Assets", "CashAndEquivalents");
@@ -55,35 +55,20 @@ public partial class MainFlowTests
         return (kasId, pendapatanId, bebanId);
     }
 
-    private static async Task AssertBalancedLedgerAsync(AumoDbContext db, Guid userId, int periodId)
+    private static async Task AssertBalancedLedgerAsync(dynamic db, Guid userId, int periodId)
     {
-        var permanent = await db.GeneralLedgerPermanentAccounts.AsNoTracking()
-            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
-        var temporary = await db.GeneralLedgerTemporaryAccounts.AsNoTracking()
-            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
+        var permanent = await EntityFrameworkQueryableExtensions.ToListAsync(
+            Queryable.Where((IQueryable<dynamic>)db.GeneralLedgerPermanentAccounts,
+                x => x.UserId == userId && x.PeriodId == periodId));
+        var temporary = await EntityFrameworkQueryableExtensions.ToListAsync(
+            Queryable.Where((IQueryable<dynamic>)db.GeneralLedgerTemporaryAccounts,
+                x => x.UserId == userId && x.PeriodId == periodId));
 
-        Assert.NotEmpty(permanent.Concat<object>(temporary));
-        var totalDebit = permanent.Sum(x => x.Debit) + temporary.Sum(x => x.Debit);
-        var totalCredit = permanent.Sum(x => x.Credit) + temporary.Sum(x => x.Credit);
+        Assert.NotEmpty(((IEnumerable<object>)permanent).Concat(temporary));
+        decimal totalDebit = Enumerable.Sum((IEnumerable<dynamic>)permanent, x => (decimal)x.Debit)
+            + Enumerable.Sum((IEnumerable<dynamic>)temporary, x => (decimal)x.Debit);
+        decimal totalCredit = Enumerable.Sum((IEnumerable<dynamic>)permanent, x => (decimal)x.Credit)
+            + Enumerable.Sum((IEnumerable<dynamic>)temporary, x => (decimal)x.Credit);
         Assert.Equal(totalDebit, totalCredit);
-    }
-
-    private async Task AssertPostClosingSnapshotAsync(Guid userId, int periodId, string? message)
-    {
-        await using var verify = fixture.CreateDb();
-        var snapshot = await verify.PostClosingTrialBalance.AsNoTracking()
-            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
-
-        var details = snapshot.Where(x => !x.IsTotalRow).ToList();
-        Assert.NotEmpty(details);
-
-        var sumDebit = details.Sum(x => x.DebitBalance);
-        var sumCredit = details.Sum(x => x.CreditBalance);
-        Assert.Equal(sumDebit, sumCredit);
-        Assert.True(sumDebit > 0m, $"Total post-closing harus > 0. Aktual: {sumDebit:N2}");
-
-        var totalRow = Assert.Single(snapshot, x => x.IsTotalRow);
-        Assert.Equal(sumDebit, totalRow.DebitBalance);
-        Assert.Equal(sumCredit, totalRow.CreditBalance);
     }
 }
