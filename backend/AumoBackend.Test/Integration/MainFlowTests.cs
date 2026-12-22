@@ -139,7 +139,19 @@ public class MainFlowTests(PostgresFixture fixture)
 
         // 4. Tutup periode Januari 2026.
         var closed = await periods.ClosePeriodAsync(userId, periodId);
-        Assert.True(closed.Success, closed.Message);
+        if (!closed.Success)
+        {
+            await using var diagDb = fixture.CreateDb();
+            var diagRows = await diagDb.PostClosingTrialBalance
+                .AsNoTracking()
+                .Where(x => x.UserId == userId && x.PeriodId == periodId)
+                .ToListAsync();
+
+            var summary = string.Join(" | ", diagRows.Select(r =>
+                $"D={r.DebitBalance:N2}, C={r.CreditBalance:N2}, TotalRow={r.IsTotalRow}"));
+
+            Assert.Fail($"{closed.Message} | Snapshot: [{summary}]");
+        }
 
         // 5. Verifikasi snapshot post-closing trial balance tersimpan, non-kosong, dan seimbang.
         await using var verify = fixture.CreateDb();
@@ -159,7 +171,7 @@ public class MainFlowTests(PostgresFixture fixture)
         Assert.True(sumDebit > 0m, $"Total debit post-closing tidak boleh 0. Aktual: {sumDebit:N2}");
         Assert.Equal(sumDebit, sumCredit);
 
-        var totalRow = Assert.Single(postCloseSnapshot.Where(x => x.IsTotalRow));
+        var totalRow = Assert.Single(postCloseSnapshot, x => x.IsTotalRow);
         Assert.Equal(sumDebit, totalRow.DebitBalance);
         Assert.Equal(sumCredit, totalRow.CreditBalance);
         Assert.Equal(totalRow.DebitBalance, totalRow.CreditBalance);
