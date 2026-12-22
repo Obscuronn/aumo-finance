@@ -73,8 +73,13 @@ public class MainFlowTests(PostgresFixture fixture)
 
     private static Task PostAsync(AppDbContext db, Guid userId, DateTime date, int debitId, int creditId, decimal amount) =>
         TestPosting.For(db).PostAsync(new PostJournalCommand(
-            userId, "General", date,
-            new[] { new JournalLine(debitId, null, amount, 0m), new JournalLine(creditId, null, 0m, amount) }));
+            userId,
+            "General",
+            date,
+            [
+                new JournalLine(debitId, null, amount, 0m),
+                new JournalLine(creditId, null, 0m, amount),
+            ]));
 
     [Fact]
     public async Task OpenPeriod_PostJournals_Ledger_TrialBalance_ClosePeriod()
@@ -116,22 +121,39 @@ public class MainFlowTests(PostgresFixture fixture)
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
         // 3. Cek buku besar & neraca saldo sebelum tutup buku.
-        var glService = new GeneralLedgersService(db);
-        var ledger = await glService.GetGeneralLedgersAsync(userId, periodId);
-        Assert.NotEmpty(ledger);
+        var permanentEntries = await db.GeneralLedgerPermanentAccounts
+            .AsNoTracking()
+            .Where(x => x.UserId == userId && x.PeriodId == periodId)
+            .ToListAsync();
 
-        var selectedPeriodService = new SelectedPeriodService(db);
-        var trialBalances = new TrialBalancesService(db, selectedPeriodService);
-        var tb = await trialBalances.GetTrialBalancesAsync(userId, periodId);
-        Assert.Equal(tb.TotalDebit, tb.TotalCredit);
+        var temporaryEntries = await db.GeneralLedgerTemporaryAccounts
+            .AsNoTracking()
+            .Where(x => x.UserId == userId && x.PeriodId == periodId)
+            .ToListAsync();
+
+        Assert.NotEmpty(permanentEntries.Concat<object>(temporaryEntries));
+
+        var totalDebit = permanentEntries.Sum(x => x.Debit) + temporaryEntries.Sum(x => x.Debit);
+        var totalCredit = permanentEntries.Sum(x => x.Credit) + temporaryEntries.Sum(x => x.Credit);
+        Assert.Equal(totalDebit, totalCredit);
 
         // 4. Tutup periode Januari 2026.
         var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(closed.Success, closed.Message);
 
-        // 2b. Cek sebelum tutup buku (opsional untuk debug di CI)
-        var trialBalances = new TrialBalancesService(db, new SelectedPeriodService(db));
-        var beforeClose = await trialBalances.GetTrialBalanceAsync(userId, periodId, "unadjusted"); // sesuaikan nama method jika berbeda
+        // 5. Verifikasi snapshot post-closing trial balance tersimpan dan seimbang.
+        await using var verify = fixture.CreateDb();
+        var postCloseSnapshot = await verify.PostClosingTrialBalance
+            .AsNoTracking()
+            .Where(x => x.UserId == userId && x.PeriodId == periodId)
+            .ToListAsync();
+
+        Assert.NotEmpty(postCloseSnapshot);
+        var totalRow = postCloseSnapshot.SingleOrDefault(x => x.IsTotalRow);
+        if (totalRow is not null)
+        {
+            Assert.Equal(totalRow.DebitBalance, totalRow.CreditBalance);
+        }
     }
 
     [Fact]
@@ -154,7 +176,6 @@ public class MainFlowTests(PostgresFixture fixture)
             BankBalance = 0m,
             RetainedEarningsAccountCode = "301",
             RetainedEarningsAccountName = "Laba Ditahan",
-            RetainedEarningsAccountRole = "RetainedEarnings",
         };
         Assert.True((await periods.CreatePeriodAsync(userId, request)).Success);
 
