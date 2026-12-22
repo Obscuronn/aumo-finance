@@ -24,6 +24,7 @@ public partial class MainFlowTests
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
         await AssertLedgerBalancedAsync(db, userId, periodId);
+        await AssertPreCloseTotalsAsync(db, userId, periodId, expectedOpening: 1500m, expectedNetIncome: 500m);
 
         var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(
