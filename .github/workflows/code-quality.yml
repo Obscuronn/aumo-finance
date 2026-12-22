@@ -4,13 +4,27 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'frontend/**'
       - 'backend/**'
+      - '**.cs'
+      - '**.csproj'
+      - '**.rb'
+      - '**.cpp'
+      - '**.cc'
+      - '**.cxx'
+      - '**.h'
+      - '**.hpp'
   pull_request:
     branches: [ main ]
     paths:
-      - 'frontend/**'
       - 'backend/**'
+      - '**.cs'
+      - '**.csproj'
+      - '**.rb'
+      - '**.cpp'
+      - '**.cc'
+      - '**.cxx'
+      - '**.h'
+      - '**.hpp'
   workflow_dispatch: {}
 
 concurrency:
@@ -21,7 +35,7 @@ permissions:
   contents: write
 
 jobs:
-  lint-format-frontend:
+  lint-format:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,35 +45,44 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
 
-      # 2. SETUP PNPM
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+      # 2. SETUP TOOLCHAINS (.NET, Ruby, C++ / clang-format)
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          version: latest
+          dotnet-version: '8.0.x'
 
-      # 3. SETUP NODE.JS WITH PNPM CACHE
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          node-version: lts/*
-          cache: 'pnpm'
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          ruby-version: '3.3'
 
-      # 4. INSTALL DEPENDENCIES & RUN OXLINT
-      - name: Install Frontend Dependencies
-        run: pnpm install --frozen-lockfile
-        working-directory: frontend
+      - name: Install clang-format (C++)
+        run: sudo apt-get update && sudo apt-get install -y clang-format
 
-      - name: Run oxlint
-        run: pnpm exec oxlint --fix
-        working-directory: frontend
+      # 3. FORMAT & LINT (.NET, Ruby, C++)
+      - name: Format .NET (C#)
+        run: dotnet format whitespace --severity warn
 
-      # 5. COMMIT CHANGES
+      - name: Lint & Format Ruby (RuboCop)
+        run: |
+          if command -v rubocop >/dev/null 2>&1; then
+            rubocop -A
+          else
+            gem install --no-document rubocop && rubocop -A
+          fi
+
+      - name: Format C++ (clang-format)
+        run: |
+          find . \
+            \( -name '*.cpp' -o -name '*.cc' -o -name '*.cxx' -o -name '*.h' -o -name '*.hpp' \) \
+            -exec clang-format -i {} +
+
+      # 4. COMMIT CHANGES
       - name: Commit Formatted Changes
         id: auto_commit
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "style: auto-correct formatting & linting with oxlint [skip ci]"
+          commit_message: "style: auto-correct formatting & linting for dotnet, rb, and cpp [skip ci]"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
-          file_pattern: "frontend/**"
+          file_pattern: "*.cs *.csproj *.rb *.cpp *.cc *.cxx *.h *.hpp"
