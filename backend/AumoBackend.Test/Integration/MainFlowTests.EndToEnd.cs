@@ -23,7 +23,15 @@ public partial class MainFlowTests
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), kasId, pendapatanId, 800m);
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
-        await AssertBalancedLedgerAsync(db, userId, periodId);
+        var permanent = await db.GeneralLedgerPermanentAccounts.AsNoTracking()
+            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
+        var temporary = await db.GeneralLedgerTemporaryAccounts.AsNoTracking()
+            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
+
+        Assert.NotEmpty(permanent.Concat<object>(temporary));
+        var totalDebit = permanent.Sum(x => x.Debit) + temporary.Sum(x => x.Debit);
+        var totalCredit = permanent.Sum(x => x.Credit) + temporary.Sum(x => x.Credit);
+        Assert.Equal(totalDebit, totalCredit);
 
         var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(closed.Success, closed.Message);
@@ -53,22 +61,5 @@ public partial class MainFlowTests
         int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome", "Revenue");
         int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense", "Expense");
         return (kasId, pendapatanId, bebanId);
-    }
-
-    private static async Task AssertBalancedLedgerAsync(dynamic db, Guid userId, int periodId)
-    {
-        var permanent = await EntityFrameworkQueryableExtensions.ToListAsync(
-            Queryable.Where((IQueryable<dynamic>)db.GeneralLedgerPermanentAccounts,
-                x => x.UserId == userId && x.PeriodId == periodId));
-        var temporary = await EntityFrameworkQueryableExtensions.ToListAsync(
-            Queryable.Where((IQueryable<dynamic>)db.GeneralLedgerTemporaryAccounts,
-                x => x.UserId == userId && x.PeriodId == periodId));
-
-        Assert.NotEmpty(((IEnumerable<object>)permanent).Concat(temporary));
-        decimal totalDebit = Enumerable.Sum((IEnumerable<dynamic>)permanent, x => (decimal)x.Debit)
-            + Enumerable.Sum((IEnumerable<dynamic>)temporary, x => (decimal)x.Debit);
-        decimal totalCredit = Enumerable.Sum((IEnumerable<dynamic>)permanent, x => (decimal)x.Credit)
-            + Enumerable.Sum((IEnumerable<dynamic>)temporary, x => (decimal)x.Credit);
-        Assert.Equal(totalDebit, totalCredit);
     }
 }
