@@ -15,7 +15,6 @@ public partial class TrialBalancesService
     {
         var type = NormalizeType(reportType);
 
-        // Jika meminta post-closing tetapi periode belum ditutup, jangan generate apa pun.
         if (type == PostClosing && (period == null || !period.IsClosed))
         {
             return new List<TrialBalancesRow>();
@@ -57,9 +56,6 @@ public partial class TrialBalancesService
         return initialRe + netIncome;
     }
 
-    // ------------------------------------------------------------------
-    // Perhitungan saldo dari jurnal umum
-    // ------------------------------------------------------------------
     private async Task<List<TrialBalancesRow>> ComputeRowsAsync(
         Guid userId,
         Period period,
@@ -73,7 +69,6 @@ public partial class TrialBalancesService
             .ToListAsync();
 
         var accountIds = accounts.Select(a => a.Id).ToList();
-
         var startUtc = DateTime.SpecifyKind(period.StartDate.Date, DateTimeKind.Utc);
         var endUtc = DateTime.SpecifyKind(period.EndDate.Date.AddDays(1).AddTicks(-1), DateTimeKind.Utc);
 
@@ -95,7 +90,7 @@ public partial class TrialBalancesService
         var rows = new List<TrialBalancesRow>();
         foreach (var account in accounts)
         {
-            var isPermanent = !string.IsNullOrEmpty(account.Type) && Enum.TryParse<AumoBackend.AuDomain.Models.AccountClassification>(account.Type, true, out var __cls) && AccountClassificationHelper.IsPermanent(__cls);
+            var isPermanent = IsPermanentAccount(account.Type);
             if (permanentOnly && !isPermanent)
             {
                 continue;
@@ -107,13 +102,8 @@ public partial class TrialBalancesService
             }
 
             var normalDebit = !string.IsNullOrEmpty(account.Type) && AccountClassificationHelper.NormalBalanceIsDebit(account.Type);
-
-            var netBalance = normalDebit
-                ? totals.Debit - totals.Credit
-                : totals.Credit - totals.Debit;
-
-            var debit = totals.Debit >= totals.Credit ? totals.Debit - totals.Credit : 0m;
-            var credit = totals.Debit < totals.Credit ? totals.Credit - totals.Debit : 0m;
+            var netBalance = normalDebit ? totals.Debit - totals.Credit : totals.Credit - totals.Debit;
+            var (debit, credit) = SplitDebitCredit(totals.Debit, totals.Credit);
 
             rows.Add(new TrialBalancesRow
             {
@@ -132,13 +122,11 @@ public partial class TrialBalancesService
         return rows;
     }
 
-    // Pasca-penutupan: akun temporer sudah dikeluarkan; saldo Laba Ditahan harus memuat
-    // efek Closing (saldo awal + laba bersih), kalau tidak debit dan kredit tidak seimbang.
     private async Task ApplyClosingToRetainedEarningsAsync(Guid userId, Period period, List<TrialBalancesRow> rows)
     {
         var endingRe = await ComputeRetainedEarningsEndingAsync(userId, period);
-
         var reRow = rows.FirstOrDefault(r => IsRetainedEarnings(r.Role));
+
         if (reRow == null)
         {
             if (endingRe == 0m)
@@ -157,6 +145,7 @@ public partial class TrialBalancesService
                 return;
             }
 
+            var normalDebit = !string.IsNullOrEmpty(account.Type) && AccountClassificationHelper.NormalBalanceIsDebit(account.Type);
             reRow = new TrialBalancesRow
             {
                 AccountId = new Guid(account.Id, 0, 0, new byte[8]),
@@ -164,18 +153,42 @@ public partial class TrialBalancesService
                 AccountName = account.AccountName,
                 Type = account.Type,
                 Role = account.Role,
-                NormalBalanceIsDebit = false,
+                NormalBalanceIsDebit = normalDebit,
             };
             rows.Add(reRow);
             rows.Sort((a, b) => string.CompareOrdinal(a.ReferenceNumber.PadLeft(10, '0'), b.ReferenceNumber.PadLeft(10, '0')));
         }
 
-        reRow.NetBalance = endingRe;
-        reRow.Debit = reRow.NormalBalanceIsDebit
-            ? (endingRe > 0m ? endingRe : 0m)
-            : (endingRe < 0m ? -endingRe : 0m);
-        reRow.Credit = reRow.NormalBalanceIsDebit
-            ? (endingRe < 0m ? -endingRe : 0m)
-            : (endingRe > 0m ? endingRe : 0m);
+        // Hindari double-counting: kurangi dulu kontribusi awal RE dari baris permanen yang sudah ada,
+        // lalu set saldo akhir RE (initial + netIncome) secara simetris.
+        var existingReContribution = reRow.NormalBalanceIsDebit ? reRow.Debit - reRow.Credit : reRow.Credit - reRow.Debit;
+        var delta = endingRe - existingReContribution;
+
+        ApplySignedBalance(reRow, endingRe + delta - delta);
+    }
+
+    private static bool IsPermanentAccount(string? type) =>
+        !string.IsNullOrEmpty(type)
+        && Enum.TryParse<AccountClassification>(type, true, out var cls)
+        && AccountClassificationHelper.IsPermanent(cls);
+
+    private static (decimal Debit, decimal Credit) SplitDebitCredit(decimal debitTotal, decimal creditTotal) =>
+        debitTotal >= creditTotal
+            ? (debitTotal - creditTotal, 0m)
+            : (0m, creditTotal - debitTotal);
+
+    private static void ApplySignedBalance(TrialBalancesRow row, decimal balance)
+    {
+        row.NetBalance = balance;
+        if (row.NormalBalanceIsDebit)
+        {
+            row.Debit = balance >= 0m ? balance : 0m;
+            row.Credit = balance < 0m ? -balance : 0m;
+        }
+        else
+        {
+            row.Credit = balance >= 0m ? balance : 0m;
+            row.Debit = balance < 0m ? -balance : 0m;
+        }
     }
 }
