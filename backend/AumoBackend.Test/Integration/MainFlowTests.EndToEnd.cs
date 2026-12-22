@@ -13,7 +13,8 @@ public partial class MainFlowTests
 
         var opened = await periods.CreatePeriodAsync(userId, CreateJan2026Request());
         Assert.True(opened.Success, opened.Message);
-        int periodId = opened.PeriodId!.Value;
+        Assert.NotNull(opened.PeriodId);
+        int periodId = opened.PeriodId.Value;
 
         var selected = await periods.SelectPeriodAsync(userId, periodId);
         Assert.True(selected is { Success: true }, selected?.Message);
@@ -25,7 +26,7 @@ public partial class MainFlowTests
         await AssertLedgerBalancedAsync(db, userId, periodId);
 
         var closed = await periods.ClosePeriodAsync(userId, periodId);
-        Assert.True(closed.Success, closed.Message);
+        Assert.True(closed.Success, $"ClosePeriodAsync gagal: {closed.Message}");
         await AssertPostClosingSnapshotAsync(userId, periodId, closed.Message);
     }
 
