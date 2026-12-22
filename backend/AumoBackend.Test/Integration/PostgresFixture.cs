@@ -2,6 +2,7 @@ namespace AumoBackend.Test.Integration;
 
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.AuInfrastructure.Services.JournalEntry;
 using Microsoft.EntityFrameworkCore;
 using Testcontainers.PostgreSql;
 
@@ -76,6 +77,6 @@ public sealed class SeededUser
 /// <summary>Merakit pintu posting jurnal di atas DbContext tes, sama seperti pendaftaran DI di aplikasi.</summary>
 public static class TestPosting
 {
-    public static AumoBackend.AuApplication.Services.JournalEntry.JournalPostingService For(AppDbContext db) =>
-        new(db, new AumoBackend.AuApplication.Services.JournalEntry.TransactionNumberService(db));
+    public static AumoBackend.AuInfrastructure.Services.JournalEntry.JournalPostingService For(AppDbContext db) =>
+        new(db, new AumoBackend.AuInfrastructure.Services.JournalEntry.TransactionNumberService(db));
 }

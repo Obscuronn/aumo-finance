@@ -1,14 +1,14 @@
 using AumoBackend.AuApplication.Interfaces;
 using AumoBackend.AuApplication.Services.JournalEntry;
-using AumoBackend.AuInfrastructure.Services.Reports.GeneralLedgers;
+using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 using AumoBackend.AuApplication.Services.Reports.Journals;
 using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
+using AumoBackend.AuInfrastructure.Services.Reports.GeneralLedgers;
 using Microsoft.EntityFrameworkCore;
 
-using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
 namespace AumoBackend.AuInfrastructure.Services.Periods;
 
 public partial class PeriodsService : IPeriodsService

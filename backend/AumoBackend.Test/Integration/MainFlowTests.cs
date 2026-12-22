@@ -1,14 +1,15 @@
 namespace AumoBackend.Test.Integration;
 
 using AumoBackend.AuApplication.Services.JournalEntry;
-using AumoBackend.AuApplication.Services.Periods;
-using AumoBackend.AuApplication.Services.Reports.GeneralLedgers;
-using AumoBackend.AuApplication.Services.Reports.Journals;
-using AumoBackend.AuApplication.Services.Reports.TrialBalances;
 using AumoBackend.AuDomain.Domain;
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Data;
 using AumoBackend.AuInfrastructure.Persistence;
+using AumoBackend.AuInfrastructure.Services.JournalEntry;
+using AumoBackend.AuInfrastructure.Services.Periods;
+using AumoBackend.AuInfrastructure.Services.Reports.GeneralLedgers;
+using AumoBackend.AuInfrastructure.Services.Reports.Journals;
+using AumoBackend.AuInfrastructure.Services.Reports.TrialBalances;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
