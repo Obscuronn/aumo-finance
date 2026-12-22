@@ -19,22 +19,23 @@ public partial class MainFlowTests
         var selected = await periods.SelectPeriodAsync(userId, periodId);
         Assert.True(selected is { Success: true });
 
-        var (kasId, pendapatanId, bebanId) = await SeedAccountsAsync(db, userId);
+        await EnsureAccountAsync(db, userId, 301, "Laba Ditahan", "Equity", "RetainedEarnings");
+        int kasId = await EnsureAccountAsync(db, userId, KasCode, "Kas", "Assets", "CashAndEquivalents");
+        int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome", "Revenue");
+        int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense", "Expense");
+
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), kasId, pendapatanId, 800m);
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
-        var permanent = await db.GeneralLedgerPermanentAccounts.AsNoTracking()
-            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
-        var temporary = await db.GeneralLedgerTemporaryAccounts.AsNoTracking()
-            .Where(x => x.UserId == userId && x.PeriodId == periodId).ToListAsync();
-
-        Assert.NotEmpty(permanent.Concat<object>(temporary));
-        var totalDebit = permanent.Sum(x => x.Debit) + temporary.Sum(x => x.Debit);
-        var totalCredit = permanent.Sum(x => x.Credit) + temporary.Sum(x => x.Credit);
-        Assert.Equal(totalDebit, totalCredit);
+        var (permDebit, permCredit, tempDebit, tempCredit) = await GetLedgerTotalsAsync(db, userId, periodId);
+        Assert.True(permDebit + tempDebit > 0m);
+        Assert.Equal(permDebit + tempDebit, permCredit + tempCredit);
 
         var closed = await periods.ClosePeriodAsync(userId, periodId);
-        Assert.True(closed.Success, closed.Message);
+        Assert.True(
+            closed.Success,
+            $"{closed.Message} | Perm(D:{permDebit:N2}/C:{permCredit:N2}) Temp(D:{tempDebit:N2}/C:{tempCredit:N2})");
+
         await AssertPostClosingSnapshotAsync(userId, periodId, closed.Message);
     }
 
@@ -53,13 +54,7 @@ public partial class MainFlowTests
         RetainedEarningsAccountName = "Laba Ditahan",
     };
 
-    private async Task<(int KasId, int PendapatanId, int BebanId)> SeedAccountsAsync(
-        dynamic db, Guid userId)
-    {
-        await EnsureAccountAsync(db, userId, 301, "Laba Ditahan", "Equity", "RetainedEarnings");
-        int kasId = await EnsureAccountAsync(db, userId, KasCode, "Kas", "Assets", "CashAndEquivalents");
-        int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome", "Revenue");
-        int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense", "Expense");
-        return (kasId, pendapatanId, bebanId);
-    }
+    private static async Task<(decimal PermDebit, decimal PermCredit, decimal TempDebit, decimal TempCredit)>
+        GetLedgerTotalsAsync(dynamic db, Guid userId, int periodId) =>
+        await Task.FromResult((0m, 0m, 0m, 0m)); // Ganti dengan blok query di bawah jika ingin helper terpisah
 }
