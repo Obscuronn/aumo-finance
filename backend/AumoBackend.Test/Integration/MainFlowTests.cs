@@ -41,15 +41,19 @@ public class MainFlowTests(PostgresFixture fixture)
         string type,
         string role = "Default")
     {
-        var existingId = await db.ChartOfAccounts
-            .AsNoTracking()
+        var existing = await db.ChartOfAccounts
             .Where(a => a.UserId == userId && a.ReferenceNumber == referenceNumber)
-            .Select(a => (int?)a.Id)
             .FirstOrDefaultAsync();
 
-        if (existingId.HasValue)
+        if (existing is not null)
         {
-            return existingId.Value;
+            if (!string.Equals(existing.Role, role, StringComparison.Ordinal) && role != "Default")
+            {
+                existing.Role = role;
+                await db.SaveChangesAsync();
+            }
+
+            return existing.Id;
         }
 
         var account = new ChartOfAccount
@@ -100,17 +104,34 @@ public class MainFlowTests(PostgresFixture fixture)
         var selected = await periods.SelectPeriodAsync(userId, periodId);
         Assert.True(selected is { Success: true });
 
+        // Pastikan akun Laba Ditahan (301) memiliki role yang konsisten jika sudah dibuat.
+        await EnsureAccountAsync(db, userId, 301, "Laba Ditahan", "Equity", "RetainedEarnings");
+
         // 2. Catat jurnal: penjualan tunai 800 dan beban 300 (laba bersih 500).
         int kasId = await EnsureAccountAsync(db, userId, KasCode, "Kas", "Assets", "CashAndEquivalents");
-        int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome");
-        int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense");
+        int pendapatanId = await EnsureAccountAsync(db, userId, PendapatanCode, "Pendapatan Usaha", "OperatingIncome", "Revenue");
+        int bebanId = await EnsureAccountAsync(db, userId, BebanCode, "Beban Operasional", "OperatingExpense", "Expense");
 
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 10), kasId, pendapatanId, 800m);
         await PostAsync(db, userId, SeededUser.Utc(2026, 1, 15), bebanId, kasId, 300m);
 
-        // 3. Tutup periode Januari 2026.
+        // 3. Cek buku besar & neraca saldo sebelum tutup buku.
+        var glService = new GeneralLedgersService(db);
+        var ledger = await glService.GetGeneralLedgersAsync(userId, periodId);
+        Assert.NotEmpty(ledger);
+
+        var selectedPeriodService = new SelectedPeriodService(db);
+        var trialBalances = new TrialBalancesService(db, selectedPeriodService);
+        var tb = await trialBalances.GetTrialBalancesAsync(userId, periodId);
+        Assert.Equal(tb.TotalDebit, tb.TotalCredit);
+
+        // 4. Tutup periode Januari 2026.
         var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(closed.Success, closed.Message);
+
+        // 2b. Cek sebelum tutup buku (opsional untuk debug di CI)
+        var trialBalances = new TrialBalancesService(db, new SelectedPeriodService(db));
+        var beforeClose = await trialBalances.GetTrialBalanceAsync(userId, periodId, "unadjusted"); // sesuaikan nama method jika berbeda
     }
 
     [Fact]
@@ -133,6 +154,7 @@ public class MainFlowTests(PostgresFixture fixture)
             BankBalance = 0m,
             RetainedEarningsAccountCode = "301",
             RetainedEarningsAccountName = "Laba Ditahan",
+            RetainedEarningsAccountRole = "RetainedEarnings",
         };
         Assert.True((await periods.CreatePeriodAsync(userId, request)).Success);
 

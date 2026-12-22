@@ -37,5 +37,3 @@
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
-
-<ItemGroup><ProjectReference Include="..\AumoBackend\AuDomain\AuDomain.csproj" /><ProjectReference Include="..\AumoBackend\AuApplication\AuApplication.csproj" /><ProjectReference Include="..\AumoBackend\AuInfrastructure\AuInfrastructure.csproj" /><ProjectReference Include="..\AumoBackend\AuApi\AuApi.csproj" /></ItemGroup></Project>

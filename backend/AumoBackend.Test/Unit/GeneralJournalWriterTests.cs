@@ -1,7 +1,7 @@
-namespace AumoBackend.Test.Unit;
-
 using AumoBackend.AuDomain.Models;
 using AumoBackend.AuInfrastructure.Services.JournalEntry;
+
+namespace AumoBackend.Test.Unit;
 
 public class GeneralJournalWriterTests
 {
@@ -9,14 +9,21 @@ public class GeneralJournalWriterTests
     private static readonly DateTime Entry = new(2026, 1, 5, 0, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Created = new(2026, 1, 5, 8, 0, 0, DateTimeKind.Utc);
 
-    private static List<GeneralJournal> Build(string status = GeneralJournalWriter.PostedStatus, DateTime? updated = null) =>
+    private static List<GeneralJournal> Build(
+        string status = GeneralJournalWriter.PostedStatus,
+        DateTime? updated = null) =>
         GeneralJournalWriter.BuildRows(
-            42, User, "GJ26010001", "General", Entry, Created, updated,
-            new[]
-            {
+            42,
+            User,
+            "GJ26010001",
+            "General",
+            Entry,
+            Created,
+            updated,
+            [
                 new GeneralJournalWriter.Line(10, "Kas masuk", 100m, 0m),
                 new GeneralJournalWriter.Line(20, null, 0m, 100m),
-            },
+            ],
             status);
 
     [Fact]
@@ -37,7 +44,7 @@ public class GeneralJournalWriterTests
 
     [Fact]
     public void BuildRows_AssignsSequentialLineOrderFromZero() =>
-        Assert.Equal(new[] { 0, 1 }, Build().Select(r => r.LineOrder).ToArray());
+        Assert.Equal([0, 1], Build().Select(r => r.LineOrder).ToArray());
 
     [Fact]
     public void BuildRows_MapsLineValues()
