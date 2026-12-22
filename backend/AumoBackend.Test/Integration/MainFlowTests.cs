@@ -141,7 +141,7 @@ public class MainFlowTests(PostgresFixture fixture)
         var closed = await periods.ClosePeriodAsync(userId, periodId);
         Assert.True(closed.Success, closed.Message);
 
-        // 5. Verifikasi snapshot post-closing trial balance tersimpan dan seimbang.
+        // 5. Verifikasi snapshot post-closing trial balance tersimpan, non-kosong, dan seimbang.
         await using var verify = fixture.CreateDb();
         var postCloseSnapshot = await verify.PostClosingTrialBalance
             .AsNoTracking()
@@ -149,11 +149,20 @@ public class MainFlowTests(PostgresFixture fixture)
             .ToListAsync();
 
         Assert.NotEmpty(postCloseSnapshot);
-        var totalRow = postCloseSnapshot.SingleOrDefault(x => x.IsTotalRow);
-        if (totalRow is not null)
-        {
-            Assert.Equal(totalRow.DebitBalance, totalRow.CreditBalance);
-        }
+
+        var detailRows = postCloseSnapshot.Where(x => !x.IsTotalRow).ToList();
+        Assert.NotEmpty(detailRows);
+
+        var sumDebit = detailRows.Sum(x => x.DebitBalance);
+        var sumCredit = detailRows.Sum(x => x.CreditBalance);
+
+        Assert.True(sumDebit > 0m, $"Total debit post-closing tidak boleh 0. Aktual: {sumDebit:N2}");
+        Assert.Equal(sumDebit, sumCredit);
+
+        var totalRow = Assert.Single(postCloseSnapshot.Where(x => x.IsTotalRow));
+        Assert.Equal(sumDebit, totalRow.DebitBalance);
+        Assert.Equal(sumCredit, totalRow.CreditBalance);
+        Assert.Equal(totalRow.DebitBalance, totalRow.CreditBalance);
     }
 
     [Fact]

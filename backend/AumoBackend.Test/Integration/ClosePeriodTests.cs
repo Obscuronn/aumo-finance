@@ -204,29 +204,17 @@ public class ClosePeriodTests(PostgresFixture fixture)
     {
         await using var db = fixture.CreateDb();
         var u = await SeededUser.CreateAsync(db);
+        var initialRetained = await GetRetainedEarningsCreditAsync(db, u.UserId, u.OpenPeriodId);
+
         int revenueId = await AddAccountAsync(db, u.UserId, 401, "Pendapatan", "OperatingIncome", "Default");
         await AddAccountAsync(db, u.UserId, 302, "Laba Ditahan", "Equity", "RetainedEarnings");
         await PostAsync(db, u, u.CashId, revenueId, 100m);
 
         var result = await CreatePeriodsService(db).ClosePeriodAsync(u.UserId, u.OpenPeriodId);
-
         Assert.True(result.Success, result.Message);
 
-        await using var verify = fixture.CreateDb();
-        Assert.True((await verify.Periods.AsNoTracking().SingleAsync(p => p.Id == u.OpenPeriodId)).IsClosed);
-
-        var snapshot = await verify.PostClosingTrialBalance
-            .AsNoTracking()
-            .Where(x => x.UserId == u.UserId && x.PeriodId == u.OpenPeriodId)
-            .ToListAsync();
-
-        var total = snapshot.Single(x => x.IsTotalRow);
-        Assert.Equal(total.DebitBalance, total.CreditBalance);
-        Assert.True(total.DebitBalance >= 100m, $"Expected total >= 100, got {total.DebitBalance}");
-
-        var retained = snapshot.SingleOrDefault(x => x.AccountName == "Laba Ditahan");
-        Assert.NotNull(retained);
-        Assert.Equal(100m, retained!.CreditBalance);
+        var snapshot = await LoadSnapshotAsync(u.UserId, u.OpenPeriodId);
+        AssertSnapshotBalancedWithNetIncome(snapshot, initialRetained, netIncome: 100m);
     }
 
     [Fact]
