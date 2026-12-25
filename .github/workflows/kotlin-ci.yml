@@ -1,0 +1,47 @@
+name: Kotlin Ktor CI
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+    paths:
+      - "kotlin/**"
+      - ".github/workflows/kotlin-ci.yml"
+  pull_request:
+    paths:
+      - "kotlin/**"
+      - ".github/workflows/kotlin-ci.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: kotlin
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Compile all modules
+        run: ./gradlew testCompileKotlin compileKotlin --offline --build-cache || ./gradlew testCompileKotlin compileKotlin --build-cache
+
+      - name: Run unit & route tests
+        run: ./gradlew :aumo-backend-test:test
+
+      - name: Build fatJar / distribution check
+        run: ./gradlew :aumo-backend:assemble
