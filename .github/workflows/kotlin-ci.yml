@@ -38,17 +38,20 @@ jobs:
           gradle-version: "8.11.1"
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      - name: Compile all modules
+      - name: Inspect subproject tasks & compile
         run: |
-          GRADLE_CMD="$([ -f ./gradlew ] && chmod +x ./gradlew && echo ./gradlew || echo gradle)"
-          "$GRADLE_CMD" \
-            :au-domain:classes \
-            :au-application:classes \
-            :au-infrastructure:classes \
-            :aumo-backend:classes \
-            :aumo-backend-test:testClasses \
-            --build-cache
+             GRADLE_CMD="$([ -f ./gradlew ] && chmod +x ./gradlew && echo ./gradlew || echo gradle)"
+             "$GRADLE_CMD" projects
+             "$GRADLE_CMD" :au-domain:tasks --all | head -n 40
+             "$GRADLE_CMD" \
+              :au-domain:compileKotlin \
+              :au-application:compileKotlin \
+              :au-infrastructure:compileKotlin \
+              :aumo-backend:compileKotlin \
+              :aumo-backend-test:compileTestKotlin \
+              --build-cache
 
+        
       - name: Run unit & route tests
         run: ./gradlew :aumo-backend-test:test
 
