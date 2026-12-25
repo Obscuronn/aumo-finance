@@ -32,13 +32,24 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
+          gradle-version: "8.11.1"
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Compile all modules
-        run: ./gradlew testCompileKotlin compileKotlin --offline --build-cache || ./gradlew testCompileKotlin compileKotlin --build-cache
+        run: |
+          if [ -x ./gradlew ]; then
+            GRADLE_CMD="./gradlew"
+          elif [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE_CMD="./gradlew"
+          else
+            GRADLE_CMD="gradle"
+          fi
+
+          "$GRADLE_CMD" testCompileKotlin compileKotlin --build-cache
 
       - name: Run unit & route tests
         run: ./gradlew :aumo-backend-test:test
