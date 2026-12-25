@@ -37,3 +37,11 @@ aumo-backend-ktor/
     ├── build.gradle.kts
     └── src/test/kotlin/com/aumo/api/
         └── HealthRoutesTest.kt
+```
+
+Aturan dependensi antar-modulnya persis seperti .NET punyamu:
+au-domain: kosong (tanpa Ktor/framework).
+au-application: bergantung ke au-domain.
+au-infrastructure: bergantung ke au-application & au-domain.
+aumo-backend: bergantung ke au-application & au-infrastructure (menjadi composition root).
+aumo-backend-test: bergantung ke aumo-backend (pengganti InternalsVisibleTo + test project).
