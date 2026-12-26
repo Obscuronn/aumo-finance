@@ -14,7 +14,7 @@ on:
 
 defaults:
   run:
-    working-directory: kotlin
+    working-directory: kotlin/aumo-backend-test
 
 jobs:
   compile-and-test:
@@ -36,20 +36,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.2.1"
-          build-root-directory: kotlin
+          build-root-directory: kotlin/aumo-backend-test
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Inspect subproject tasks & compile
         run: |
           set -euo pipefail
-          if [ -f ./gradlew ]; then
+          if [ -x ./gradlew ] || [ -f ./gradlew ]; then
             chmod +x ./gradlew
             GRADLE_CMD="./gradlew"
+          elif [ -f ../gradlew ]; then
+            chmod +x ../gradlew
+            GRADLE_CMD="../gradlew"
           else
             GRADLE_CMD="gradle"
           fi
+          echo "GRADLE_CMD=$GRADLE_CMD" >> "$GITHUB_ENV"
 
-          set -euo pipefail
           "$GRADLE_CMD" projects --console=plain
           "$GRADLE_CMD" \
             :au-domain:compileKotlin \
@@ -64,7 +67,11 @@ jobs:
             2>&1 | tee compile.log
 
       - name: Run unit & route tests
-        run: ./gradlew :aumo-backend-test:test --build-cache --no-continue --console=plain
+        run: |
+          set -euo pipefail
+          "${GRADLE_CMD:-gradle}" :aumo-backend-test:test --build-cache --no-continue --console=plain
 
       - name: Build fatJar / distribution check
-        run: ./gradlew :aumo-backend:assemble --build-cache --no-continue --console=plain
+        run: |
+          set -euo pipefail
+          "${GRADLE_CMD:-gradle}" :aumo-backend:assemble --build-cache --no-continue --console=plain
