@@ -5,8 +5,8 @@ import com.aumo.application.usecase.GetCurrentUserUseCase
 import io.ktor.server.application.Application
 import io.ktor.server.routing.routing
 
-fun Application.configureRouting(getCurrentUser: GetCurrentUserUseCase) {
+fun Application.configureRouting(getCurrentUserUseCase: GetCurrentUserUseCase) {
     routing {
-        healthRoutes(getCurrentUser)
+        healthRoutes(getCurrentUserUseCase)
     }
 }
