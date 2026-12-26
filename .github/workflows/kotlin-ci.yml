@@ -35,7 +35,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.11.1"
+          gradle-version: "9.2.1"
           build-root-directory: kotlin
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
@@ -57,11 +57,11 @@ jobs:
             :aumo-backend:compileKotlin \
             :aumo-backend-test:compileTestKotlin \
             --build-cache \
-            --continue=false \
+            --no-continue \
             --console=plain
 
       - name: Run unit & route tests
-        run: ./gradlew :aumo-backend-test:test --build-cache --console=plain
+        run: ./gradlew :aumo-backend-test:test --build-cache --no-continue --console=plain
 
       - name: Build fatJar / distribution check
-        run: ./gradlew :aumo-backend:assemble --build-cache --console=plain
+        run: ./gradlew :aumo-backend:assemble --build-cache --no-continue --console=plain
