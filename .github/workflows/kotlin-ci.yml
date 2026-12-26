@@ -49,6 +49,7 @@ jobs:
             GRADLE_CMD="gradle"
           fi
 
+          set -euo pipefail
           "$GRADLE_CMD" projects --console=plain
           "$GRADLE_CMD" \
             :au-domain:compileKotlin \
@@ -58,7 +59,9 @@ jobs:
             :aumo-backend-test:compileTestKotlin \
             --build-cache \
             --no-continue \
-            --console=plain
+            --max-workers=1 \
+            --console=plain \
+            2>&1 | tee compile.log
 
       - name: Run unit & route tests
         run: ./gradlew :aumo-backend-test:test --build-cache --no-continue --console=plain
