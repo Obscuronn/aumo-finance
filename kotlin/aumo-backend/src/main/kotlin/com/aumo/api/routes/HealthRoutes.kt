@@ -13,5 +13,4 @@ fun Route.healthRoutes(getCurrentUser: GetCurrentUserUseCase) {
             call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
         }
     }
-    val _ = getCurrentUser
 }
