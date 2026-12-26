@@ -36,24 +36,32 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
+          build-root-directory: kotlin
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Inspect subproject tasks & compile
         run: |
-             GRADLE_CMD="$([ -f ./gradlew ] && chmod +x ./gradlew && echo ./gradlew || echo gradle)"
-             "$GRADLE_CMD" projects
-             "$GRADLE_CMD" :au-domain:tasks --all | head -n 40
-             "$GRADLE_CMD" \
-              :au-domain:compileKotlin \
-              :au-application:compileKotlin \
-              :au-infrastructure:compileKotlin \
-              :aumo-backend:compileKotlin \
-              :aumo-backend-test:compileTestKotlin \
-              --build-cache
+          set -euo pipefail
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE_CMD="./gradlew"
+          else
+            GRADLE_CMD="gradle"
+          fi
 
-        
+          "$GRADLE_CMD" projects --console=plain
+          "$GRADLE_CMD" \
+            :au-domain:compileKotlin \
+            :au-application:compileKotlin \
+            :au-infrastructure:compileKotlin \
+            :aumo-backend:compileKotlin \
+            :aumo-backend-test:compileTestKotlin \
+            --build-cache \
+            --continue=false \
+            --console=plain
+
       - name: Run unit & route tests
-        run: ./gradlew :aumo-backend-test:test
+        run: ./gradlew :aumo-backend-test:test --build-cache --console=plain
 
       - name: Build fatJar / distribution check
-        run: ./gradlew :aumo-backend:assemble
+        run: ./gradlew :aumo-backend:assemble --build-cache --console=plain
